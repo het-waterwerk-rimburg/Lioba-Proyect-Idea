@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order received · Pootjes & Kunst</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-brand="pootjes" data-step="4" class="bg-cream-light text-choco-dark font-body antialiased">
+  <div id="site-header"></div>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 py-12 grid gap-10">
+    <section class="grid md:grid-cols-[1fr_320px] gap-8 items-start">
+      <div class="grid gap-5">
+        <span class="grid h-14 w-14 place-items-center rounded-full bg-pink-ink text-white text-2xl" aria-hidden="true">✓</span>
+        <p class="font-hand text-3xl text-pink-ink" data-i18n="c.hand"></p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-balance" id="c-title"></h1>
+        <p class="text-lg text-choco max-w-xl" id="c-sub"></p>
+      </div>
+      <aside class="rounded-2xl border border-sand bg-white/70 p-5 grid gap-4">
+        <div class="flex items-center justify-between"><span class="text-sm uppercase tracking-wider font-semibold text-choco" data-i18n="c.order"></span><b id="c-id" class="font-display"></b></div>
+        <div class="grid grid-cols-[64px_1fr] gap-3 items-center">
+          <div id="c-thumb" class="h-20 w-16 rounded-md overflow-hidden border-4 border-white shadow-card"></div>
+          <div class="grid text-sm"><b id="c-tier" class="font-display text-base"></b><span id="c-meta" class="text-choco"></span></div>
+        </div>
+        <dl class="grid gap-1.5 text-sm tabular-nums border-t border-sand pt-3">
+          <div class="flex justify-between"><dt data-i18n="c.delivery"></dt><dd id="c-ship"></dd></div>
+          <div class="flex justify-between font-bold"><dt data-i18n="c.paid"></dt><dd id="c-total"></dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="grid gap-5">
+      <h2 class="font-display font-bold text-2xl" data-i18n="c.next"></h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <li class="rounded-xl bg-choco-dark text-cream-light p-4 grid gap-1 content-start"><span class="text-sm font-semibold text-pink" data-i18n="c.now"></span><b data-i18n="c.s1"></b><span class="text-sm text-cream/80" data-i18n="c.s1d"></span></li>
+        <li class="rounded-xl bg-white/70 border border-sand p-4 grid gap-1 content-start"><span class="text-sm font-semibold text-choco" data-i18n="c.s2w"></span><b data-i18n="c.s2"></b><span class="text-sm text-choco" data-i18n="c.s2d"></span></li>
+        <li class="rounded-xl bg-white/70 border border-sand p-4 grid gap-1 content-start"><span class="text-sm font-semibold text-choco" id="c-s3w"></span><b data-i18n="c.s3"></b><span class="text-sm text-choco" data-i18n="c.s3d"></span></li>
+        <li class="rounded-xl bg-pink-soft border border-pink/40 p-4 grid gap-1 content-start"><span class="text-sm font-semibold text-pink-ink" data-i18n="c.s4w"></span><b data-i18n="c.s4"></b><span class="text-sm text-choco" data-i18n="c.s4d"></span></li>
+        <li class="rounded-xl bg-white/70 border border-sand p-4 grid gap-1 content-start"><span class="text-sm font-semibold text-choco" data-i18n="c.s5w"></span><b data-i18n="c.s5"></b><span class="text-sm text-choco" data-i18n="c.s5d"></span></li>
+      </ol>
+    </section>
+
+    <section class="rounded-2xl border-2 border-dashed border-sand p-6 grid md:grid-cols-[1fr_auto] gap-5 items-center">
+      <div class="grid gap-2">
+        <span class="text-sm font-semibold uppercase tracking-wider text-pink-ink" data-i18n="c.demo"></span>
+        <p class="font-display font-bold text-xl" data-i18n="c.demo.t"></p>
+        <p class="text-sm text-choco max-w-xl" data-i18n="c.demo.d"></p>
+      </div>
+      <a href="email.html" class="rounded-full bg-pink-ink px-6 py-3 font-semibold text-white hover:bg-choco-dark text-center" data-i18n="c.demo.btn"></a>
+    </section>
+
+    <details class="rounded-2xl bg-white/60 border border-sand p-5 group">
+      <summary class="cursor-pointer font-semibold flex items-center justify-between"><span data-i18n="c.bts"></span><span class="text-pink text-xl group-open:rotate-45 transition">+</span></summary>
+      <div class="pt-4 grid gap-4 text-sm">
+        <p class="text-choco" data-i18n="c.bts.d"></p>
+        <div class="overflow-x-auto rounded-lg border border-sand">
+          <table class="w-full text-left tabular-nums whitespace-nowrap">
+            <thead class="bg-sand/40 text-sm uppercase tracking-wider text-choco"><tr><th class="px-3 py-2">Order ID</th><th class="px-3 py-2">Date</th><th class="px-3 py-2">Name</th><th class="px-3 py-2">Tier</th><th class="px-3 py-2">Background</th><th class="px-3 py-2">Dog</th><th class="px-3 py-2">Paid</th><th class="px-3 py-2">Status</th></tr></thead>
+            <tbody><tr id="c-row" class="bg-white"></tr></tbody>
+          </table>
+        </div>
+        <ul class="grid gap-1 text-choco">
+          <li>✓ Stripe → <b>payment_intent.succeeded</b></li>
+          <li>✓ Tally → Google Sheets: <b data-i18n="c.bts.row"></b></li>
+          <li>✓ Make → Gmail: <b data-i18n="c.bts.mail"></b></li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/family.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dogs.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    I18N.add({
+      en: {
+        'c.hand': 'woof, that’s it!', 'c.hand.mem': 'in good hands', 'c.s4d.mem': 'A personal email with photos of the painting. Nothing else.', 'c.title': 'Thank you, {name}! We’ll paint {dog}.',
+        'c.sub': 'We sent a confirmation to {email}. Next, Lioba contacts you personally to choose the photos together.',
+        'c.order': 'Order', 'c.delivery': 'Delivery', 'c.paid': 'Paid', 'c.free': 'Pickup · free',
+        'c.next': 'What happens next',
+        'c.now': 'Now', 'c.s1': 'Order received', 'c.s1d': 'Your payment is in.',
+        'c.s2w': 'Within 1 day', 'c.s2': 'Choosing photos', 'c.s2d': 'Lioba contacts you by email or WhatsApp.',
+        'c.s3w.mini': '1–2 weeks', 'c.s3w.signature': '3–4 weeks', 'c.s3': 'Painting', 'c.s3d': 'A sneak peek on WhatsApp halfway through.',
+        'c.s4w': 'The fun part', 'c.s4': '“Your portrait is ready!”', 'c.s4d': 'An email with photos, plus the code for your own collection.',
+        'c.s5w': 'Last step', 'c.s5': 'Pickup or delivery', 'c.s5d': 'Carefully packed, with a handwritten card.',
+        'c.demo': 'Demo shortcut', 'c.demo.t': 'Skip ahead: the painting is finished',
+        'c.demo.d': 'In real life this email arrives 1–4 weeks later. Open it to see how the customer gets access to their collection.',
+        'c.demo.btn': 'Open the “ready” email',
+        'c.bts': 'Behind the scenes (for the team)',
+        'c.bts.d': 'In the lean setup this order becomes a row in Google Sheets, and Make sends the confirmation email. Nothing is sent in this demo.',
+        'c.bts.row': 'new row added', 'c.bts.mail': 'Email 1 “We received your order” sent',
+      },
+      nl: {
+        'c.hand': 'woef, gelukt!', 'c.hand.mem': 'in goede handen', 'c.s4d.mem': 'Een persoonlijke e-mail met foto’s van het schilderij. Verder niets.', 'c.title': 'Dankjewel, {name}! We gaan {dog} schilderen.',
+        'c.sub': 'We hebben een bevestiging gestuurd naar {email}. Nu neemt Lioba persoonlijk contact met je op, zodat jullie samen de foto’s kiezen.',
+        'c.order': 'Bestelling', 'c.delivery': 'Levering', 'c.paid': 'Betaald', 'c.free': 'Ophalen · gratis',
+        'c.next': 'Zo gaat het verder',
+        'c.now': 'Nu', 'c.s1': 'Bestelling ontvangen', 'c.s1d': 'Je betaling is binnen.',
+        'c.s2w': 'Binnen 1 dag', 'c.s2': 'Foto’s kiezen', 'c.s2d': 'Lioba neemt contact op via e-mail of WhatsApp.',
+        'c.s3w.mini': '1–2 weken', 'c.s3w.signature': '3–4 weken', 'c.s3': 'Schilderen', 'c.s3d': 'Halverwege een sneak peek via WhatsApp.',
+        'c.s4w': 'Het leukste deel', 'c.s4': '“Je portret is klaar!”', 'c.s4d': 'Een e-mail met foto’s, plus de code voor je eigen collectie.',
+        'c.s5w': 'Laatste stap', 'c.s5': 'Ophalen of bezorgen', 'c.s5d': 'Zorgvuldig verpakt, met een handgeschreven kaartje.',
+        'c.demo': 'Demo-snelkoppeling', 'c.demo.t': 'Spoel door: het schilderij is klaar',
+        'c.demo.d': 'In het echt komt deze e-mail 1–4 weken later. Open hem om te zien hoe de klant toegang krijgt tot de eigen collectie.',
+        'c.demo.btn': 'Open de “klaar”-e-mail',
+        'c.bts': 'Achter de schermen (voor het team)',
+        'c.bts.d': 'In de simpele opzet wordt deze bestelling een rij in Google Sheets en stuurt Make de bevestigingsmail. In deze demo wordt niets verstuurd.',
+        'c.bts.row': 'nieuwe rij toegevoegd', 'c.bts.mail': 'E-mail 1 “We hebben je bestelling ontvangen” verstuurd',
+      },
+    });
+
+    const SAMPLE = { id: 'PK-1047', tier: 'signature', bg: 'teal', dog: 'Bruno', breed: 'Boxer', name: 'Anna', email: 'anna@example.nl', ship: 'pickup', total: 272.50, date: new Date().toISOString() };
+    const o = Store.get('order', SAMPLE);
+    const BG = { pink: 'Pootjes pink', blue: 'Sky blue', sand: 'Sand', orange: 'Sunset orange', lime: 'Lime', teal: 'Deep teal', artist: 'Artist’s choice' };
+
+    boot(() => {
+      const paint = () => {
+        const $ = s => document.querySelector(s);
+        $('#c-title').textContent = I18N.t('c.title', { name: o.name.split(' ')[0], dog: o.dog });
+        $('#c-sub').textContent = I18N.t('c.sub', { email: o.email });
+        if (o.memory) ['c.hand', 'c.s4d'].forEach(k => { $(`[data-i18n="${k}"]`).textContent = I18N.t(k + '.mem'); });
+        $('#c-id').textContent = o.id;
+        $('#c-thumb').innerHTML = '<img src="assets/img/logo.png" alt="" class="h-full w-full object-contain p-1">';
+        $('#c-tier').textContent = o.tier === 'mini' ? 'Mini Portret' : 'Signature Portret';
+        $('#c-meta').textContent = [o.dog, o.breed].filter(Boolean).join(' · ');
+        const shipNames = { pickup: I18N.t('c.free'), nl: 'NL', be: 'BE', de: 'DE' };
+        $('#c-ship').textContent = shipNames[o.ship];
+        $('#c-total').textContent = money(o.total);
+        $('#c-s3w').textContent = I18N.t('c.s3w.' + o.tier);
+        $('#c-row').innerHTML = [o.id, new Date(o.date).toLocaleDateString('nl-NL'), o.name, o.tier, BG[o.bg] || o.bg, o.dog, money(o.total), '<span class="rounded-full bg-pink-soft px-2 py-0.5 text-pink-ink font-semibold">Received</span>']
+          .map(v => `<td class="px-3 py-2 border-t border-sand">${v}</td>`).join('');
+      };
+      document.addEventListener('langchange', paint);
+    });
+  </script>
+</body>
+</html>

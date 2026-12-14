@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Babba Art · Workshops en kunstlessen in Limburg</title>
+  <meta name="description" content="Schilderworkshops voor volwassenen en kinderen, en kunstlessen voor scholen. Van Lioba Hermans.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="babba">
+  <header class="top"></header>
+  <main>
+    <section class="hero wrap">
+      <div class="stack">
+        <h1><span class="logo-type" data-en="One heart,">Eén hart,</span><br><span data-en="twelve hands">twaalf handen</span></h1>
+        <p class="lead" data-en="Everyone gets the same assignment and nobody makes the same painting. That’s what happens when you paint together with Lioba.">Iedereen krijgt dezelfde opdracht en niemand maakt hetzelfde schilderij. Dat gebeurt er als je samen met Lioba schildert.</p>
+        <div class="row"><a class="btn" href="workshops.html" data-en="See the workshops">Bekijk de workshops</a><a class="btn line" href="scholen.html" data-en="For schools">Voor scholen</a></div>
+      </div>
+      <div class="class" role="img" aria-label="Twaalf kleine doeken met een hart, allemaal anders geschilderd" data-en-label="Twelve small canvases with a heart, each painted differently" id="class"></div>
+    </section>
+
+    <section class="peach"><div class="wrap section stack" style="gap:1.8rem;justify-items:stretch">
+      <h2 data-en="Coming up">Binnenkort</h2>
+      <ul class="agenda" id="agenda"></ul>
+      <a class="btn line" style="justify-self:start" href="workshops.html" data-en="Full agenda">Hele agenda</a>
+    </div></section>
+
+    <section class="wrap section split">
+      <img src="img/minis.jpg" alt="Twee kleine geschilderde hondenportretten op houten ezeltjes" data-en-alt="Two small painted dog portraits on wooden easels">
+      <div class="stack">
+        <h2 data-en="You don’t need to be able to paint">Je hoeft niet te kunnen schilderen</h2>
+        <p class="lead" data-en="Lioba works with small groups, so there’s time for everyone.">Lioba werkt met kleine groepen, dus er is tijd voor iedereen.</p>
+        <ul class="ticks">
+          <li data-en="Paint, brushes and canvas are ready for you">Verf, kwasten en doek staan klaar</li>
+          <li data-en="Step by step, at your own pace">Stap voor stap, in je eigen tempo</li>
+          <li data-en="You take your work home the same day">Je neemt je werk dezelfde dag mee naar huis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pink"><div class="wrap section split">
+      <div class="stack">
+        <h2 data-en="Art lessons at school">Kunstles op school</h2>
+        <p class="lead" data-en="A single lesson, a series or a whole project week. Lioba comes to your classroom and brings everything along.">Eén les, een lessenreeks of een hele projectweek. Lioba komt naar de klas en neemt alles mee.</p>
+        <a class="btn" href="scholen.html" data-en="Ideas for your school">Ideeën voor jouw school</a>
+      </div>
+      <ol class="step lead">
+        <li data-en="You tell us the year group and theme.">Je vertelt ons de groep en het thema.</li>
+        <li data-en="Lioba makes a plan and a quote.">Lioba maakt een voorstel met prijs.</li>
+        <li data-en="The class paints, and the school gets an exhibition.">De klas schildert, en de school krijgt een tentoonstelling.</li>
+      </ol>
+    </div></section>
+
+    <section id="vragen" class="wrap section stack" style="gap:1.8rem;justify-items:stretch">
+      <h2 data-en="Good to know">Goed om te weten</h2>
+      <div class="forms3">
+        <div><h3 data-en="Can I come alone?">Kan ik alleen komen?</h3><p data-en="Yes. You’ll be at the table with a small group.">Ja. Je zit met een klein groepje aan tafel.</p></div>
+        <div><h3 data-en="With friends or colleagues?">Met vrienden of collega’s?</h3><p data-en="You can also book a workshop for your own group. Send Lioba a message.">Je kunt ook een workshop voor je eigen groep aanvragen. Stuur Lioba een bericht.</p></div>
+        <div><h3 data-en="What should I wear?">Wat trek ik aan?</h3><p data-en="Something that can handle a splash. Acrylic paint is hard to wash out.">Iets waar een spetter op mag. Acrylverf gaat er lastig uit.</p></div>
+      </div>
+      <a class="btn line" style="justify-self:start" href="../index.html#contact" data-en="Ask a question">Stel een vraag</a>
+    </section>
+  </main>
+  <footer class="foot"></footer>
+  <script src="family.js"></script><script src="site.js"></script><script src="layout.js"></script>
+  <script>
+    document.getElementById('class').innerHTML = [1,2,3,5,4,7,6,10,8,9,12,11].map((n, i) => `<img src="img/hart${n}.jpg" alt="" style="--i:${i}" width="420" height="420">`).join('');
+    Lang.live(() => { document.getElementById('agenda').innerHTML = WORKSHOPS.slice(0, 3).map(agendaItem).join(''); });
+    Lang.start();
+  </script>
+</body>
+</html>

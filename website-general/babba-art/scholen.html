@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kunstlessen voor scholen · Babba Art</title>
+  <meta name="description" content="Kunstlessen op school door Lioba Hermans: een losse les, een lessenreeks of een projectweek.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="babba" data-page="scholen">
+  <header class="top"></header>
+  <main>
+    <section class="pink"><div class="wrap split" style="padding-block:3rem">
+      <div class="stack">
+        <h1 data-en="A classroom full of paint">Een klas vol verf</h1>
+        <p class="lead" data-en="Lioba teaches art at your school. The children paint, you can simply join in.">Lioba geeft kunstles bij jullie op school. De kinderen schilderen, jij kunt gewoon meedoen.</p>
+        <a class="btn" href="#aanvraag" data-en="Request a proposal">Vraag een voorstel aan</a>
+      </div>
+      <div class="class" aria-hidden="true" id="class"></div>
+    </div></section>
+
+    <section class="wrap section stack" style="gap:1.8rem;justify-items:stretch">
+      <h2 data-en="Three ways to start">Drie manieren om te beginnen</h2>
+      <div class="forms3">
+        <div><h3 data-en="One lesson">Losse les</h3><p data-en="One assignment in one morning or afternoon. Every child goes home with their own work.">Eén opdracht in een ochtend of middag. Elk kind gaat naar huis met eigen werk.</p></div>
+        <div><h3 data-en="A series">Lessenreeks</h3><p data-en="Several lessons that build on each other: colour, shape, and then a canvas of their own.">Meerdere lessen die op elkaar voortbouwen: kleur, vorm en dan een eigen doek.</p></div>
+        <div><h3 data-en="Project week">Projectweek</h3><p data-en="The whole school works on one theme. At the end, all the work hangs together in an exhibition.">De hele school werkt aan één thema. Aan het eind hangt al het werk samen in een tentoonstelling.</p></div>
+      </div>
+      <p class="muted" data-en="The price depends on the number of children and lessons. You’ll always get a proposal first.">De prijs hangt af van het aantal kinderen en lessen. Je krijgt altijd eerst een voorstel.</p>
+    </section>
+
+    <section id="aanvraag" class="peach"><div class="wrap section split" style="align-items:start">
+      <div class="stack"><h2 data-en="Tell us about your school">Vertel over jullie school</h2><p data-en="A few details are enough. Lioba will contact you to talk it through.">Een paar gegevens zijn genoeg. Lioba neemt contact op om het door te spreken.</p></div>
+      <div>
+        <form data-demo>
+          <div class="field"><label for="s-school" data-en="Name of the school">Naam van de school</label><input id="s-school" autocomplete="organization" required></div>
+          <div class="two">
+            <div class="field"><label for="s-kind" data-en="What are you thinking of?">Waar denk je aan?</label><select id="s-kind"><option data-en="I’d like advice">Ik wil graag advies</option><option data-en="One lesson">Losse les</option><option data-en="A series">Lessenreeks</option><option data-en="Project week">Projectweek</option></select></div>
+            <div class="field"><label for="s-count" data-en="Number of children">Aantal kinderen</label><input id="s-count" type="number" min="1" inputmode="numeric" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="s-name" data-en="Your name">Je naam</label><input id="s-name" autocomplete="name" required></div>
+            <div class="field"><label for="s-mail" data-en="Email">E-mail</label><input id="s-mail" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="s-text" data-en="Year group, theme or period (optional)">Groep, thema of periode (niet verplicht)</label><textarea id="s-text" rows="3"></textarea></div>
+          <button class="btn" style="justify-self:start" data-en="Request a proposal">Vraag een voorstel aan</button>
+        </form>
+        <div data-done hidden class="stack"><h3 data-en="Thank you, we’ve got it">Bedankt, het is binnen</h3><p data-en="Lioba will contact you by email. (This is a demo: nothing was sent.)">Lioba neemt per e-mail contact op. (Dit is een demo: er is niets verstuurd.)</p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot"></footer>
+  <script src="family.js"></script><script src="site.js"></script><script src="layout.js"></script>
+  <script>
+    document.getElementById('class').innerHTML = [5,3,9,7,12,11,1,6].map((n, i) => `<img src="img/hart${n}.jpg" alt="" style="--i:${i}" width="420" height="420">`).join('');
+    Lang.start(); demoForms();
+  </script>
+</body>
+</html>

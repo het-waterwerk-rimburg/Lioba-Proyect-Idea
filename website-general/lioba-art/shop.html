@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schilderijen te koop · Lioba Art</title>
+  <meta name="description" content="Originele schilderijen van Lioba Hermans, elk werk is er één keer.">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="lioba" data-page="shop">
+  <header class="top"></header>
+  <main class="wrap" style="padding-block:2.6rem 5rem">
+    <div class="stack" style="margin-bottom:2.6rem">
+      <h1 data-en="Paintings">Schilderijen</h1>
+      <p class="lead" data-en="There is only one of each. Prices include VAT.">Van elk werk is er maar één. Prijzen zijn inclusief btw.</p>
+      <div class="row" id="filters" role="group" aria-label="Filter"></div>
+    </div>
+    <div class="wall" id="wall" aria-live="polite"></div>
+    <p class="lead"><span data-en="Is your size or colour missing?">Staat jouw maat of kleur er niet bij?</span> <a href="opdracht.html" data-en="Have a painting made for you">Laat een schilderij op maat maken</a>.</p>
+  </main>
+  <footer class="foot"></footer>
+  <script src="family.js"></script><script src="site.js"></script><script src="shop.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let f = 'all';
+    const tests = {
+      all: [['Alles', 'Everything'], () => true],
+      free: [['Te koop', 'Available'], w => !w.sold],
+      small: [['Klein, tot 80 cm', 'Small, up to 80 cm'], w => Math.max(w.w, w.h) <= 80],
+      large: [['Groot, vanaf 100 cm', 'Large, from 100 cm'], w => Math.max(w.w, w.h) >= 100],
+      light: [['Lichte werken', 'Light works'], w => w.tone === 'light'],
+    };
+    const draw = () => {
+      $('filters').innerHTML = Object.entries(tests).map(([k, [n]]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === f}">${Lang.t(...n)}</button>`).join('');
+      $('wall').innerHTML = WORKS.filter(tests[f][1]).map(workCard).join('');
+    };
+    $('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; draw(); $('filters').querySelector(`[data-f="${f}"]`).focus(); } });
+    Lang.live(draw); Lang.start();
+  </script>
+</body>
+</html>

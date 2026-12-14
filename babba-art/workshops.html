@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Workshops · Babba Art</title>
+  <meta name="description" content="De agenda van Babba Art: schilderworkshops voor volwassenen, kinderen en duo’s.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="babba" data-page="workshops">
+  <header class="top"></header>
+  <main class="wrap" style="padding-bottom:5rem">
+    <div class="page-head stack">
+      <h1 class="logo-type" data-en="Come and paint">Kom schilderen</h1>
+      <p class="lead" data-en="Choose a date and reserve your place. Materials are included.">Kies een datum en reserveer je plek. Materiaal is inbegrepen.</p>
+      <div class="row" id="filters" role="group" aria-label="Filter"></div>
+    </div>
+    <ul class="agenda" id="agenda" aria-live="polite"></ul>
+    <p style="margin-top:2rem"><span data-en="No date that suits you?">Geen datum die past?</span> <a href="../studio-lioba/index.html#contact" data-en="Let Lioba know">Laat het Lioba weten</a>.</p>
+  </main>
+  <footer class="foot"></footer>
+
+  <dialog class="modal" id="book" aria-labelledby="b-title">
+    <div class="dialog-head"><h2 id="b-title" style="font-size:2rem"></h2><button type="button" class="plain" data-close data-en="Close">Sluiten</button></div>
+    <div class="dialog-body">
+      <p id="b-when" style="font-weight:600"></p>
+      <form data-demo>
+        <div class="field"><span id="b-count-l" style="font-weight:600"></span>
+          <div class="stepper" role="group" aria-labelledby="b-count-l"><button type="button" id="less" aria-label="−1">−</button><output id="count">1</output><button type="button" id="more" aria-label="+1">+</button></div></div>
+        <div class="field"><label for="b-name" data-en="Your name">Je naam</label><input id="b-name" autocomplete="name" required></div>
+        <div class="field"><label for="b-mail" data-en="Email">E-mail</label><input id="b-mail" type="email" autocomplete="email" required></div>
+        <button class="btn" id="b-go"></button>
+      </form>
+      <div data-done hidden class="stack"><h3 data-en="Your place is reserved">Je plek is gereserveerd</h3><p data-en="You’ll get an email with the address and how to pay. (This is a demo: nothing was sent.)">Je krijgt een e-mail met het adres en hoe je betaalt. (Dit is een demo: er is niets verstuurd.)</p><button type="button" class="btn" data-close data-en="Back to the agenda">Terug naar de agenda</button></div>
+    </div>
+  </dialog>
+
+  <script src="family.js"></script><script src="site.js"></script><script src="layout.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let group = 'all', w = null, n = 1;
+    const groups = { all: ['Alles', 'Everything'], adults: ['Volwassenen', 'Adults'], kids: ['Kinderen', 'Children'], together: ['Samen met een kind', 'With a child'] };
+    const list = () => {
+      $('filters').innerHTML = Object.entries(groups).map(([k, v]) => `<button type="button" class="chip" data-group="${k}" aria-pressed="${k === group}">${Lang.t(...v)}</button>`).join('');
+      $('agenda').innerHTML = WORKSHOPS.filter(x => group === 'all' || x.group === group).map(agendaItem).join('');
+    };
+    const ticket = () => {
+      if (!w) return;
+      const d = new Date(w.date + 'T12:00');
+      $('b-title').textContent = w[Lang.now][0];
+      $('b-when').textContent = `${d.toLocaleDateString(Lang.now === 'en' ? 'en-GB' : 'nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}, ${w.time}`;
+      $('b-count-l').textContent = w.group === 'together' ? Lang.t('Aantal duo’s', 'Number of pairs') : Lang.t('Aantal personen', 'Number of people');
+      $('count').textContent = n; $('less').disabled = n < 2; $('more').disabled = n >= w.left;
+      $('b-go').textContent = Lang.t('Reserveer voor ', 'Reserve for ') + euro(n * w.price);
+    };
+    const open = id => {
+      w = WORKSHOPS.find(x => x.id === id && x.left); if (!w) return;
+      n = 1; const form = $('book').querySelector('form'); form.hidden = false; $('book').querySelector('[data-done]').hidden = true;
+      ticket(); $('book').showModal();
+    };
+    $('filters').addEventListener('click', e => { const b = e.target.closest('[data-group]'); if (b) { group = b.dataset.group; list(); $('filters').querySelector(`[data-group="${group}"]`).focus(); } });
+    $('agenda').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) { e.preventDefault(); open(b.dataset.book); } });
+    $('less').onclick = () => { if (n > 1) n--; ticket(); }; $('more').onclick = () => { if (n < w.left) n++; ticket(); };
+    Lang.live(list); Lang.live(ticket); Lang.start(); demoForms();
+    open(new URLSearchParams(location.search).get('boek'));
+  </script>
+</body>
+</html>

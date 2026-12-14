@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schilderij op maat · Lioba Art</title>
+  <meta name="description" content="Laat een schilderij op maat maken door Lioba Hermans, voor thuis, je collectie of je bedrijf.">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="lioba" data-page="opdracht">
+  <header class="top"></header>
+  <main>
+    <section class="night"><div class="wrap split" style="padding-block:3.4rem">
+      <h1 data-en="A painting for your wall">Een schilderij voor jouw muur</h1>
+      <p class="lead" data-en="Tell us about the place and the mood. Lioba will get back to you with ideas, a size and a price. You only decide after that.">Vertel over de plek en de sfeer. Lioba komt terug met ideeën, een maat en een prijs. Pas daarna beslis je.</p>
+    </div></section>
+    <section class="wrap section split" style="align-items:start">
+      <div class="stack" style="justify-items:stretch">
+        <h2 data-en="How it works">Zo werkt het</h2>
+        <div class="rows">
+          <div><h3 data-en="Getting to know you">Kennismaken</h3><p data-en="By phone, in the studio or at your place.">Telefonisch, in het atelier of bij jou.</p></div>
+          <div><h3 data-en="Proposal">Voorstel</h3><p data-en="A colour sketch, the size and a fixed price.">Een kleurschets, de maat en een vaste prijs.</p></div>
+          <div><h3 data-en="Painting">Schilderen</h3><p data-en="You’ll see photos along the way.">Onderweg krijg je foto’s te zien.</p></div>
+          <div><h3 data-en="Hanging">Ophangen</h3><p data-en="Pick it up or have it delivered.">Ophalen of laten bezorgen.</p></div>
+        </div>
+      </div>
+      <div>
+        <form data-demo>
+          <p id="like" hidden style="background:var(--tint);padding:.8rem 1rem"></p>
+          <div class="two">
+            <div class="field"><label for="o-place" data-en="Where will it hang?">Waar komt het te hangen?</label><select id="o-place"><option data-en="At home">Thuis</option><option data-en="In my collection">In mijn collectie</option><option data-en="Studio or office">Studio of kantoor</option><option data-en="Practice, hotel or restaurant">Praktijk, hotel of restaurant</option></select></div>
+            <div class="field"><label for="o-size" data-en="Size">Formaat</label><select id="o-size"><option data-en="I’d like advice">Ik wil graag advies</option><option data-en="Up to 80 cm">Tot 80 cm</option><option data-en="80 to 120 cm">80 tot 120 cm</option><option data-en="Larger than 120 cm">Groter dan 120 cm</option><option data-en="A series">Een serie</option></select></div>
+          </div>
+          <fieldset class="field"><legend style="margin-bottom:.5rem" data-en="Which colours feel right?">Welke kleuren passen bij je?</legend><div class="swatches">
+            <label><input type="radio" name="col" checked><i style="background:linear-gradient(90deg,#171d47 50%,#3b4aa0 50%)"></i><span data-en="Deep blue">Diepblauw</span></label>
+            <label><input type="radio" name="col"><i style="background:linear-gradient(90deg,#5b3e96 50%,#a48fd8 50%)"></i><span>Violet</span></label>
+            <label><input type="radio" name="col"><i style="background:linear-gradient(90deg,#e3dfee 50%,#c9c3dd 50%)"></i><span data-en="Light and calm">Licht en rustig</span></label>
+            <label><input type="radio" name="col"><i style="background:linear-gradient(90deg,#d9a441 50%,#8a4b2d 50%)"></i><span data-en="Warm">Warm</span></label>
+            <label><input type="radio" name="col"><i style="background:#fff;border:2px dashed #545a82"></i><span data-en="Not sure yet">Weet ik nog niet</span></label>
+          </div></fieldset>
+          <div class="field"><label for="o-text" data-en="What should the painting do for the room?">Wat moet het schilderij met de ruimte doen?</label><textarea id="o-text" rows="4" required></textarea></div>
+          <div class="two">
+            <div class="field"><label for="o-name" data-en="Your name">Je naam</label><input id="o-name" autocomplete="name" required></div>
+            <div class="field"><label for="o-mail" data-en="Email">E-mail</label><input id="o-mail" type="email" autocomplete="email" required></div>
+          </div>
+          <button class="btn" style="justify-self:start" data-en="Send request">Verstuur aanvraag</button>
+        </form>
+        <div data-done hidden class="stack"><h2 data-en="Thank you, we’ll be in touch">Dank je, je hoort van ons</h2><p data-en="Lioba will read your request and reply by email. (This is a demo: nothing was sent.)">Lioba leest je aanvraag en antwoordt per e-mail. (Dit is een demo: er is niets verstuurd.)</p><a class="btn line" href="shop.html" data-en="See the paintings">Bekijk de schilderijen</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"></footer>
+  <script src="family.js"></script><script src="site.js"></script><script src="shop.js"></script>
+  <script>
+    const ref = WORKS.find(w => w.id === new URLSearchParams(location.search).get('zoals'));
+    if (ref) Lang.live(() => { const p = document.getElementById('like'); p.hidden = false; p.textContent = Lang.t(`In de stijl van “${ref.nl}”.`, `In the style of “${ref.en}”.`); });
+    Lang.start(); demoForms();
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your portrait is ready · Pootjes & Kunst</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="collection" data-brand="pootjes" data-step="6" class="bg-cream-light text-choco-dark font-body antialiased">
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- HERO: the finished portrait -->
+    <section class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid md:grid-cols-[minmax(0,440px)_1fr] gap-10 items-center">
+      <div class="relative">
+        <img id="r-hero" src="" alt="" class="w-full rounded-2xl shadow-card aspect-[4/5] object-cover">
+        <span class="absolute left-4 top-4 rounded-full bg-cream-light/95 px-3 py-1 text-sm font-semibold shadow-card"><span class="inline-block h-2 w-2 rounded-full bg-emerald-500 mr-1.5"></span><span data-i18n="r.badge"></span></span>
+      </div>
+      <div class="grid gap-5">
+        <p class="font-hand text-3xl text-pink-ink" data-i18n="r.hand"></p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1] text-balance" id="r-title"></h1>
+        <p class="text-lg text-choco max-w-xl" id="r-sub"></p>
+        <ol class="grid sm:grid-cols-3 gap-3 text-sm">
+          <li class="rounded-xl bg-white/70 border border-sand p-3"><b class="block">✓ <span data-i18n="r.st1"></span></b><span class="text-choco" id="r-tier"></span></li>
+          <li class="rounded-xl bg-white/70 border border-sand p-3"><b class="block">✓ <span data-i18n="r.st2"></span></b><span class="text-choco" data-i18n="r.st2d"></span></li>
+          <li class="rounded-xl bg-pink-soft border border-pink/40 p-3"><b class="block">→ <span data-i18n="r.st3"></span></b><span class="text-choco" data-i18n="r.st3d"></span></li>
+        </ol>
+        <div class="flex flex-wrap items-center gap-3 rounded-xl bg-choco-dark text-cream-light px-4 py-3 text-sm">
+          <span class="font-hand text-2xl text-pink" data-i18n="r.gift"></span>
+          <span data-i18n="r.offer"></span><b class="rounded bg-pink-ink px-2 py-0.5 text-white" id="r-code"></b>
+        </div>
+        <a href="#shop" class="justify-self-start rounded-full bg-pink-ink px-6 py-3.5 font-semibold text-white hover:bg-choco-dark" data-i18n="r.cta"></a>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="bg-sand/35 border-y border-sand/60 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 grid gap-10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="grid gap-2">
+            <h2 class="font-display font-extrabold text-4xl text-balance" id="r-shop-title"></h2>
+          </div>
+          <p class="text-choco max-w-md" data-i18n="r.shop.sub"></p>
+        </div>
+        <div id="products" class="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-3"></div>
+
+        <!-- bundle -->
+        <div class="rounded-2xl bg-choco-dark text-cream-light p-6 sm:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div class="grid gap-3">
+            <p class="font-hand text-3xl text-pink" data-i18n="r.b.hand"></p>
+            <h3 class="font-display font-extrabold text-3xl" data-i18n="r.b.t"></h3>
+            <p class="text-cream/80 max-w-xl" data-i18n="r.b.d"></p>
+            <div class="flex gap-3" id="bundle-imgs"></div>
+          </div>
+          <div class="grid gap-2 justify-items-start md:justify-items-end">
+            <p class="text-sm line-through text-cream/60 tabular-nums" id="bundle-was"></p>
+            <p class="font-display font-extrabold text-5xl tabular-nums" id="bundle-price"></p>
+            <button type="button" id="bundle-add" class="rounded-full bg-pink-ink px-6 py-3 font-semibold text-white hover:bg-choco-dark" data-i18n="r.b.add"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 grid sm:grid-cols-3 gap-6 text-sm">
+      <div class="grid gap-1"><b class="font-display text-lg" data-i18n="r.i1t"></b><p class="text-choco" data-i18n="r.i1d"></p></div>
+      <div class="grid gap-1"><b class="font-display text-lg" data-i18n="r.i2t"></b><p class="text-choco" data-i18n="r.i2d"></p></div>
+      <div class="grid gap-1"><b class="font-display text-lg" data-i18n="r.i3t"></b><p class="text-choco" data-i18n="r.i3d"></p></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/family.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dogs.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    I18N.add({
+      en: {
+        'r.badge': 'Your private collection',
+        'r.hand': 'it’s finished!', 'r.title': '{dog}’s portrait is ready',
+        'r.intro': 'Here it is, {name}. Your original is drying and will be ready for pickup soon. Want {dog} on something you use every day? Everything below is printed from this painting.',
+        'r.st1': 'Painted', 'r.st2': 'Photographed', 'r.st2d': 'High-res, for prints', 'r.st3': 'Pickup', 'r.st3d': 'Saturday, 10:00–14:00',
+        'r.gift': 'a little thank-you', 'r.offer': 'Free shipping for 7 days with code',
+        'r.cta': 'See the products',
+        'r.shop.title': 'Take {dog} everywhere',
+        'r.shop.sub': 'Printed on demand in Europe, only for you, and sent straight to your door. Printing takes 2–5 working days.',
+        'r.b.hand': 'the family pack', 'r.b.d': 'The three favourites together. Perfect for sharing with grandparents or keeping a set for yourself.',
+        'r.b.add': 'Add the pack',
+        'r.i1t': 'Printed close to home', 'r.i1d': 'Our print partner produces in Europe, so there’s no long wait and no customs.',
+        'r.i2t': 'Only made when you order', 'r.i2d': 'No stock and no waste: each item is printed for you.',
+        'r.i3t': 'The original stays unique', 'r.i3d': 'The painting is yours. Prints never replace the original.',
+      },
+      nl: {
+        'r.badge': 'Jouw eigen collectie',
+        'r.hand': 'het is af!', 'r.title': 'Het portret van {dog} is klaar',
+        'r.intro': 'Hier is het, {name}. Je origineel is aan het drogen en kan binnenkort worden opgehaald. Wil je {dog} ook op iets wat je elke dag gebruikt? Alles hieronder wordt gedrukt van dit schilderij.',
+        'r.st1': 'Geschilderd', 'r.st2': 'Gefotografeerd', 'r.st2d': 'Hoge resolutie, voor prints', 'r.st3': 'Ophalen', 'r.st3d': 'Zaterdag, 10:00–14:00',
+        'r.gift': 'een klein bedankje', 'r.offer': '7 dagen gratis verzending met code',
+        'r.cta': 'Bekijk de producten',
+        'r.shop.title': 'Neem {dog} overal mee',
+        'r.shop.sub': 'Op aanvraag gedrukt in Europa, alleen voor jou, en direct bij je thuisbezorgd. Drukken duurt 2–5 werkdagen.',
+        'r.b.hand': 'het familiepakket', 'r.b.d': 'De drie favorieten samen. Perfect om te delen met opa en oma, of om zelf te houden.',
+        'r.b.add': 'Voeg het pakket toe',
+        'r.i1t': 'Dichtbij gedrukt', 'r.i1d': 'Onze printpartner produceert in Europa, dus geen lange wachttijd en geen douane.',
+        'r.i2t': 'Alleen gemaakt als je bestelt', 'r.i2d': 'Geen voorraad en geen verspilling: elk product wordt voor jou gedrukt.',
+        'r.i3t': 'Het origineel blijft uniek', 'r.i3d': 'Het schilderij is van jou. Prints vervangen nooit het origineel.',
+      },
+    });
+
+    const dogKey = currentDog(), DOG = DOGS[dogKey];
+    boot(() => {
+      const $ = id => document.getElementById(id), name = customerName();
+      document.addEventListener('langchange', () => {
+        const v = { dog: DOG.name, name };
+        $('r-hero').src = DOG.hero; $('r-hero').alt = DOG.name;
+        $('r-title').textContent = I18N.t('r.title', v);
+        $('r-sub').textContent = I18N.t('r.intro', v);
+        $('r-tier').textContent = DOG.tier;
+        $('r-code').textContent = DOG.name.toUpperCase() + '7';
+        $('r-shop-title').textContent = I18N.t('r.shop.title', v);
+        $('bundle-was').textContent = money(BUNDLE.was);
+        $('bundle-price').textContent = money(BUNDLE.price);
+        $('bundle-imgs').innerHTML = ['mug', 'sticker', 'poster'].map(p => `<img src="assets/img/products/${p}_${dogKey}.jpg" alt="" class="h-20 w-20 rounded-lg object-cover">`).join('');
+        $('products').innerHTML = CATALOG.map(p => Shop.card(p, dogKey, true)).join('');
+      });
+      $('bundle-add').onclick = () => Bag.add('bundle', dogKey, {}, BUNDLE.price);
+    });
+  </script>
+</body>
+</html>

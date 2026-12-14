@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pootjes & Kunst · Hand-painted pet portraits and gifts</title>
+  <meta name="description" content="Hand-painted portraits of your pet, made from your photo in Limburg. Mini paintings from €54.50, plus mugs, cushions and prints of your own painting.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-brand="pootjes" data-step="1" class="bg-cream-light text-choco-dark font-body antialiased">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.05fr_1fr] md:pb-20 md:pt-12">
+      <div class="grid gap-6">
+        <h1 class="font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance lg:text-6xl" data-i18n-html="hero.title"></h1>
+        <p class="max-w-xl text-lg text-choco" data-i18n="hero.sub"></p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#paintings" class="btn-main" data-i18n="hero.cta1"></a>
+          <a href="shop.html" class="btn-line" data-i18n="hero.cta2"></a>
+        </div>
+        <p class="text-choco" data-i18n="hero.facts"></p>
+      </div>
+      <div class="relative h-[360px] sm:h-[480px]">
+        <img src="assets/img/work6.jpg" data-i18n-alt="alt.work6" alt="" class="hang absolute right-0 top-0 aspect-[4/5] w-[62%] rounded-2xl object-cover shadow-card">
+        <img src="assets/img/work1.jpg" data-i18n-alt="alt.work1" alt="" class="hang hang-2 absolute bottom-0 left-0 aspect-[4/5] w-[50%] rotate-[-4deg] rounded-2xl border-4 border-cream-light object-cover shadow-card">
+        <span class="absolute bottom-[4%] right-[3%] rotate-3 rounded-full bg-cream px-4 py-1.5 font-hand text-2xl text-choco-dark shadow-card" data-i18n="hero.badge"></span>
+      </div>
+    </section>
+
+    <!-- PAINTINGS -->
+    <section id="paintings" class="anchor border-y border-sand/60 bg-sand/35">
+      <div class="mx-auto grid max-w-6xl gap-9 px-4 py-16 sm:px-6">
+        <div class="grid max-w-2xl gap-3">
+          <h2 class="font-display text-4xl font-extrabold text-balance" data-i18n="pa.title"></h2>
+          <p class="text-lg text-choco" data-i18n="pa.sub"></p>
+        </div>
+        <div class="grid gap-8 md:grid-cols-2">
+          <article class="grid content-start gap-5">
+            <img src="assets/img/work2.jpg" data-i18n-alt="alt.work2" alt="" class="aspect-square w-full rounded-2xl object-cover">
+            <div class="grid gap-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4"><h3 class="font-display text-3xl font-extrabold">Mini Portret</h3><p class="font-display text-3xl font-extrabold tabular-nums" data-price="mini"></p></div>
+              <p class="text-choco" data-i18n="pa.mini"></p>
+              <p class="font-semibold" data-i18n="pa.mini.time"></p>
+              <a href="order.html?tier=mini" class="btn-main mt-1 justify-self-start" data-i18n="pa.mini.cta"></a>
+            </div>
+          </article>
+          <article class="grid content-start gap-5">
+            <img src="assets/img/work5.jpg" data-i18n-alt="alt.work5" alt="" class="aspect-square w-full rounded-2xl object-cover">
+            <div class="grid gap-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4"><h3 class="font-display text-3xl font-extrabold">Signature Portret</h3><p class="font-display text-3xl font-extrabold tabular-nums"><span class="font-body text-lg font-semibold" data-i18n="s.from"></span> <span data-price="signature"></span></p></div>
+              <p class="text-choco" data-i18n="pa.sig"></p>
+              <p class="font-semibold" data-i18n="pa.sig.time"></p>
+              <a href="order.html?tier=signature" class="btn-main mt-1 justify-self-start" data-i18n="pa.sig.cta"></a>
+            </div>
+          </article>
+        </div>
+        <p class="text-choco" data-i18n="pa.note"></p>
+      </div>
+    </section>
+
+    <!-- GIFTS (print on demand) -->
+    <section id="gifts" class="anchor mx-auto grid max-w-6xl gap-9 px-4 py-16 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div class="grid max-w-2xl gap-3">
+          <h2 class="font-display text-4xl font-extrabold text-balance" data-i18n="gi.title"></h2>
+          <p class="text-lg text-choco" data-i18n="gi.sub"></p>
+        </div>
+        <div id="pets"></div>
+      </div>
+      <div id="gift-grid" class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"></div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="shop.html" class="btn-line" data-i18n="gi.all"></a><a href="collection.html" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" data-i18n="gi.own"></a></div>
+    </section>
+
+    <!-- IN MEMORY -->
+    <section id="memory" class="anchor on-dark bg-choco-dark text-cream-light">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[minmax(0,400px)_1fr] md:gap-14 md:py-20">
+        <img src="assets/img/painting_max.jpg" data-i18n-alt="alt.max" alt="" class="aspect-[4/5] w-full rounded-2xl object-cover">
+        <div class="grid gap-5">
+          <h2 class="font-display text-4xl font-extrabold text-balance sm:text-5xl" data-i18n="me.title"></h2>
+          <p class="max-w-xl text-lg text-cream" data-i18n="me.p1"></p>
+          <ul class="grid max-w-xl list-disc gap-2 pl-5 text-cream"><li data-i18n="me.1"></li><li data-i18n="me.2"></li><li data-i18n="me.3"></li></ul>
+          <a href="order.html?memory=1" class="btn-line mt-2 justify-self-start" data-i18n="me.cta"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section id="how" class="anchor mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6">
+      <h2 class="max-w-2xl font-display text-4xl font-extrabold text-balance" data-i18n="how.title"></h2>
+      <ol class="grid gap-x-10 gap-y-7 md:grid-cols-2">
+        <li class="grid grid-cols-[2.75rem_1fr] gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-choco-dark font-display font-bold text-cream">1</span><div class="grid gap-1"><h3 class="pt-1.5 font-display text-xl font-bold" data-i18n="how.1t"></h3><p class="text-choco" data-i18n="how.1d"></p></div></li>
+        <li class="grid grid-cols-[2.75rem_1fr] gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-choco-dark font-display font-bold text-cream">2</span><div class="grid gap-1"><h3 class="pt-1.5 font-display text-xl font-bold" data-i18n="how.2t"></h3><p class="text-choco" data-i18n="how.2d"></p></div></li>
+        <li class="grid grid-cols-[2.75rem_1fr] gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-choco-dark font-display font-bold text-cream">3</span><div class="grid gap-1"><h3 class="pt-1.5 font-display text-xl font-bold" data-i18n="how.3t"></h3><p class="text-choco" data-i18n="how.3d"></p></div></li>
+        <li class="grid grid-cols-[2.75rem_1fr] gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-choco-dark font-display font-bold text-cream">4</span><div class="grid gap-1"><h3 class="pt-1.5 font-display text-xl font-bold" data-i18n="how.4t"></h3><p class="text-choco" data-i18n="how.4d"></p></div></li>
+      </ol>
+    </section>
+
+    <!-- ABOUT + recent work -->
+    <section id="about" class="anchor border-y border-sand/60 bg-sand/35">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6">
+        <div class="grid items-center gap-10 md:grid-cols-[minmax(0,400px)_1fr]">
+          <img src="assets/img/artist.jpg" data-i18n-alt="alt.artist" alt="" class="aspect-[5/6] w-full rounded-2xl object-cover object-top">
+          <div class="grid gap-4">
+            <h2 class="font-display text-4xl font-extrabold text-balance" data-i18n="ab.title"></h2>
+            <p class="max-w-xl text-lg text-choco" data-i18n="ab.p1"></p>
+            <p class="max-w-xl text-choco" data-i18n="ab.p2"></p>
+            <p class="font-hand text-3xl text-pink-ink" data-i18n="ab.sign"></p>
+          </div>
+        </div>
+        <div class="grid gap-5">
+          <h3 class="font-display text-2xl font-bold" data-i18n="ex.title"></h3>
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <img src="assets/img/work1.jpg" data-i18n-alt="alt.work1" alt="" loading="lazy" class="aspect-[4/5] w-full rounded-xl object-cover">
+            <img src="assets/img/work3.jpg" data-i18n-alt="alt.work3" alt="" loading="lazy" class="aspect-[4/5] w-full rounded-xl object-cover">
+            <img src="assets/img/work6.jpg" data-i18n-alt="alt.work6" alt="" loading="lazy" class="aspect-[4/5] w-full rounded-xl object-cover">
+            <img src="assets/img/work4.jpg" data-i18n-alt="alt.work4" alt="" loading="lazy" class="aspect-[4/5] w-full rounded-xl object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto grid max-w-3xl gap-6 px-4 py-16 sm:px-6">
+      <h2 class="font-display text-4xl font-extrabold" data-i18n="faq.title"></h2>
+      <div id="faq" class="grid divide-y divide-sand border-y border-sand"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="on-dark bg-pink-ink text-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-12 sm:px-6">
+        <h2 class="max-w-2xl font-display text-3xl font-extrabold text-balance sm:text-4xl" data-i18n="cta.title"></h2>
+        <a href="order.html" class="btn-line" data-i18n="nav.cta"></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/family.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dogs.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    I18N.add({
+      en: {
+        'hero.title': 'Your pet, <span class="text-pink">hand-painted</span>.',
+        'hero.sub': 'Lioba paints a one-of-a-kind portrait on canvas, with the colours and personality you know by heart.',
+        'hero.cta1': 'Choose a painting', 'hero.cta2': 'See the gifts',
+        'hero.facts': 'Painted in Limburg. Ready in 1–4 weeks. Free pickup.',
+        'hero.badge': 'every hair by hand',
+        'alt.work1': 'Small painting of a white bull terrier on pink, on a wooden easel', 'alt.work2': 'Small painting of a French bulldog on blue, on a wooden easel',
+        'alt.work3': 'Two small paintings of a border collie and a pointer', 'alt.work4': 'Two small paintings of chocolate labradors',
+        'alt.work5': 'Framed portrait of a black dog, 40 by 50 centimetres', 'alt.work6': 'Framed portrait of a boxer looking up, on deep teal',
+        'alt.max': 'Painted portrait of Max, a black dog with a white chest', 'alt.artist': 'The artist holding a finished portrait of a boxer',
+        'pa.title': 'Choose your painting', 'pa.sub': 'Both are originals, painted by hand from your photos. You choose the background colour.',
+        'pa.mini': 'A small square canvas on its own wooden easel. Lovely on a shelf or desk, and easy to give.', 'pa.mini.time': 'Ready in 1–2 weeks', 'pa.mini.cta': 'Order a Mini',
+        'pa.sig': 'About 40 × 50 cm, framed and signed. More detail and a richer background, made to be the centre of the room.', 'pa.sig.time': 'Ready in 3–4 weeks', 'pa.sig.cta': 'Order a Signature',
+        'pa.note': 'Prices include VAT. Shipping is extra, pickup in Limburg is free.',
+        'gi.title': 'Gifts for animal lovers', 'gi.sub': 'Lioba’s paintings on a mug, a cushion or a print. Anyone can order them, even without a portrait of their own.', 'gi.own': 'Already have a portrait? Open your collection',
+        'gi.all': 'See all gifts',
+        'me.title': 'For the friend you still miss', 'me.p1': 'A portrait keeps them close: the look in their eyes, the ear that never stood up straight. Take all the time you need.',
+        'me.1': 'Only older or blurry photos? Lioba looks at them with you and you choose together.', 'me.2': 'We can leave out a lead or a collar, or paint the background in a colour that suits them.', 'me.3': 'We keep our messages calm and never send gift offers.',
+        'me.cta': 'Order a portrait in memory',
+        'how.title': 'From your photo to your wall',
+        'how.1t': 'Choose size and colour', 'how.1d': 'Mini or Signature, plus the background colour you like.',
+        'how.2t': 'Choose the photos together', 'how.2d': 'Lioba contacts you personally. You don’t have to upload anything.',
+        'how.3t': 'We paint it by hand', 'how.3d': 'We send you an update along the way.',
+        'how.4t': 'Pick it up or have it delivered', 'how.4d': 'You also get a code for a private collection with your own painting.',
+        'ex.title': 'Recently painted',
+        'ab.title': 'One artist, one pet at a time',
+        'ab.p1': 'Every portrait starts with your photos and ends with a painting that looks like your pet on their best day.',
+        'ab.p2': 'Pootjes & Kunst is part of Studio Lioba in Limburg. Every portrait is painted by Lioba Hermans, by hand, with acrylic on canvas.',
+        'ab.sign': 'see you soon!',
+        'faq.title': 'Questions',
+        'cta.title': 'Ready to see your pet on canvas?',
+      },
+      nl: {
+        'hero.title': 'Jouw huisdier, <span class="text-pink">met de hand geschilderd</span>.',
+        'hero.sub': 'Lioba schildert een uniek portret op canvas, met de kleuren en het karakter die jij zo goed kent.',
+        'hero.cta1': 'Kies een schilderij', 'hero.cta2': 'Bekijk de cadeaus',
+        'hero.facts': 'Geschilderd in Limburg. Klaar in 1–4 weken. Gratis ophalen.',
+        'hero.badge': 'elk haartje met de hand',
+        'alt.work1': 'Klein schilderij van een witte bullterriër op roze, op een houten ezel', 'alt.work2': 'Klein schilderij van een Franse bulldog op blauw, op een houten ezel',
+        'alt.work3': 'Twee kleine schilderijen van een bordercollie en een pointer', 'alt.work4': 'Twee kleine schilderijen van bruine labradors',
+        'alt.work5': 'Ingelijst portret van een zwarte hond, 40 bij 50 centimeter', 'alt.work6': 'Ingelijst portret van een boxer die omhoog kijkt, op diep petrol',
+        'alt.max': 'Geschilderd portret van Max, een zwarte hond met een witte borst', 'alt.artist': 'De kunstenaar met een voltooid portret van een boxer',
+        'pa.title': 'Kies je schilderij', 'pa.sub': 'Allebei originelen, met de hand geschilderd van jouw foto’s. Jij kiest de achtergrondkleur.',
+        'pa.mini': 'Een klein vierkant doek op een eigen houten ezeltje. Mooi op een plank of bureau, en makkelijk om te geven.', 'pa.mini.time': 'Klaar in 1–2 weken', 'pa.mini.cta': 'Bestel een Mini',
+        'pa.sig': 'Ongeveer 40 × 50 cm, ingelijst en gesigneerd. Meer detail en een rijkere achtergrond, gemaakt als blikvanger in de kamer.', 'pa.sig.time': 'Klaar in 3–4 weken', 'pa.sig.cta': 'Bestel een Signature',
+        'pa.note': 'Prijzen zijn inclusief btw. Verzending komt erbij, ophalen in Limburg is gratis.',
+        'gi.title': 'Cadeaus voor dierenvrienden', 'gi.sub': 'Schilderijen van Lioba op een mok, een kussen of een print. Voor iedereen te bestellen, ook zonder eigen portret.', 'gi.own': 'Heb je al een portret? Open je collectie',
+        'gi.all': 'Bekijk alle cadeaus',
+        'me.title': 'Voor de vriend die je nog steeds mist', 'me.p1': 'Een portret houdt ze dichtbij: de blik in hun ogen, dat ene oor dat nooit rechtop stond. Neem alle tijd die je nodig hebt.',
+        'me.1': 'Alleen oude of onscherpe foto’s? Lioba bekijkt ze met je, dan kiezen jullie samen.', 'me.2': 'We kunnen een riem of halsband weglaten, of de achtergrond schilderen in een kleur die past.', 'me.3': 'We houden onze berichten rustig en sturen nooit aanbiedingen.',
+        'me.cta': 'Bestel een portret ter herinnering',
+        'how.title': 'Van jouw foto naar jouw muur',
+        'how.1t': 'Kies formaat en kleur', 'how.1d': 'Mini of Signature, plus de achtergrondkleur die jij mooi vindt.',
+        'how.2t': 'Samen foto’s kiezen', 'how.2d': 'Lioba neemt persoonlijk contact met je op. Je hoeft niets te uploaden.',
+        'how.3t': 'Wij schilderen met de hand', 'how.3d': 'Onderweg sturen we je een update.',
+        'how.4t': 'Haal het op of laat het bezorgen', 'how.4d': 'Je krijgt ook een code voor een eigen collectie met jouw schilderij.',
+        'ex.title': 'Onlangs geschilderd',
+        'ab.title': 'Eén kunstenaar, dier voor dier',
+        'ab.p1': 'Elk portret begint met jouw foto’s en eindigt met een schilderij waarop je huisdier er op z’n best uitziet.',
+        'ab.p2': 'Pootjes & Kunst hoort bij Studio Lioba in Limburg. Elk portret wordt door Lioba Hermans met de hand geschilderd, met acryl op canvas.',
+        'ab.sign': 'tot snel!',
+        'faq.title': 'Vragen',
+        'cta.title': 'Klaar om je huisdier op canvas te zien?',
+      },
+    });
+    const FAQ = {
+      en: [
+        ['What photos work best?', 'Sharp photos in daylight, taken at your pet’s eye level. Phone photos are fine. Lioba contacts you after your order and you choose them together.'],
+        ['How long does it take?', 'Mini portraits take 1–2 weeks and Signature portraits 3–4 weeks. We email you as soon as it’s finished.'],
+        ['Can I order gifts without a painting?', 'Yes. The catalogue has gifts with Lioba’s paintings for everyone. If you want your own pet on them, Lioba paints a portrait first. Then you get a code for your own collection.'],
+        ['Can I have two pets in one portrait?', 'Yes, in a Signature portrait. Mention it in the notes and we’ll send you a quote.'],
+        ['Do you ship outside the Netherlands?', 'Yes, to Belgium and Germany. Pickup in Limburg is free.'],
+        ['Can I return a portrait?', 'Portraits are made to order, so they can’t be returned. If something doesn’t look right, we’ll fix it.'],
+      ],
+      nl: [
+        ['Welke foto’s werken het best?', 'Scherpe foto’s bij daglicht, genomen op ooghoogte van je huisdier. Telefoonfoto’s zijn prima. Na je bestelling neemt Lioba contact op en kiezen jullie ze samen.'],
+        ['Hoe lang duurt het?', 'Een Mini duurt 1–2 weken, een Signature 3–4 weken. We mailen je zodra het klaar is.'],
+        ['Kan ik cadeaus bestellen zonder schilderij?', 'Ja. In de catalogus vind je cadeaus met schilderijen van Lioba, voor iedereen. Wil je je eigen huisdier erop? Dan schildert Lioba eerst een portret en krijg je een code voor je eigen collectie.'],
+        ['Kunnen er twee dieren op één portret?', 'Ja, op een Signature-portret. Zet het in de opmerkingen, dan sturen we je een offerte.'],
+        ['Verzenden jullie buiten Nederland?', 'Ja, naar België en Duitsland. Ophalen in Limburg is gratis.'],
+        ['Kan ik een portret retourneren?', 'Portretten worden op maat gemaakt en kunnen daarom niet retour. Klopt er iets niet, dan passen we het aan.'],
+      ],
+    };
+
+    let dog = currentDog();
+    const $ = id => document.getElementById(id);
+    const paintGifts = () => { $('gift-grid').innerHTML = ['framed', 'mug', 'cushion', 'canvas'].map(id => Shop.card(Shop.find(id), dog)).join(''); };
+    boot(() => {
+      document.addEventListener('langchange', () => {
+        document.querySelectorAll('[data-price]').forEach(el => { el.textContent = money(PRICES.tiers[el.dataset.price]); });
+        $('pets').innerHTML = Shop.petPicker(dog);
+        $('faq').innerHTML = FAQ[I18N.lang].map(([q, a]) => `<details class="group"><summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 text-lg font-semibold"><span>${q}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="2.5" stroke-linecap="round" class="shrink-0 transition-transform group-open:rotate-45" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p class="pb-5 text-choco">${a}</p></details>`).join('');
+        paintGifts();
+      });
+      $('pets').addEventListener('click', e => {
+        const b = e.target.closest('[data-pet]'); if (!b) return;
+        dog = b.dataset.pet; Store.set('pet', dog);
+        $('pets').querySelectorAll('[data-pet]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        Shop.fade(paintGifts);
+      });
+    });
+  </script>
+</body>
+</html>

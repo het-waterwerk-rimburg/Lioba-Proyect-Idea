@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Email preview · Your portrait is ready · Pootjes & Kunst</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-brand="pootjes" data-step="5" class="bg-[#E9E4DF] text-choco-dark font-body antialiased">
+  <div id="site-header" data-minimal="1"></div>
+
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 py-8 grid gap-5">
+    <div id="switch"></div>
+    <p class="text-sm text-choco" data-i18n="e.intro"></p>
+
+    <!-- mail client chrome -->
+    <article class="rounded-2xl bg-white shadow-card overflow-hidden">
+      <header class="border-b border-slate-200 px-5 py-4 grid gap-1 text-sm">
+        <h1 class="text-lg font-semibold text-slate-900" id="e-subject"></h1>
+        <div class="flex flex-wrap items-center gap-x-2 text-slate-600">
+          <img src="assets/img/logo.png" alt="" class="h-7 w-7">
+          <b class="text-slate-800">Pootjes &amp; Kunst</b><span>&lt;hallo@pootjesenkunst.nl&gt;</span>
+          <span class="ml-auto text-sm text-slate-400" data-i18n="e.when"></span>
+        </div>
+        <div class="text-slate-500 text-sm"><span data-i18n="e.to"></span> <span id="e-to"></span></div>
+      </header>
+
+      <!-- email body (would be an HTML email template) -->
+      <div class="bg-cream-light px-4 sm:px-10 py-8">
+        <div class="mx-auto max-w-[560px] grid gap-6">
+          <img src="assets/img/logo.png" alt="Pootjes & Kunst" class="h-20 w-20 justify-self-center">
+          <p class="font-hand text-3xl text-pink-ink text-center -mb-3" data-i18n="e.hand"></p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-center text-balance" id="e-h"></h2>
+          <img id="e-hero" src="" alt="" class="w-full rounded-xl shadow-card aspect-[4/5] object-cover">
+          <p id="e-p1"></p>
+          <div class="rounded-xl bg-white p-4 text-sm grid gap-1">
+            <b data-i18n="e.pick.t"></b>
+            <span class="text-choco" data-i18n="e.pick.d"></span>
+          </div>
+
+          <div class="grid gap-3 pt-2" id="e-gifts">
+            <h3 class="font-display font-bold text-2xl text-center text-balance" data-i18n="e.up.t"></h3>
+            <p class="text-center text-choco" id="e-up-d"></p>
+            <div class="grid grid-cols-2 gap-3" id="e-products"></div>
+          </div>
+          <p class="text-center" id="e-own"><span data-i18n="e.own"></span><br><b class="text-xl" id="e-own-code"></b></p>
+          <a id="e-cta" href="ready.html" class="justify-self-center rounded-full bg-pink-ink px-8 py-4 font-semibold text-white hover:bg-choco-dark shadow-card"></a>
+          <p class="text-center text-sm text-choco"><span data-i18n="e.offer"></span> <b class="rounded bg-pink-soft px-1.5 py-0.5 text-pink-ink" id="e-code"></b></p>
+          <hr class="border-sand">
+          <p class="text-sm text-choco" data-i18n="e.sign"></p>
+          <p class="text-sm text-choco" data-i18n="e.foot"></p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/family.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dogs.js"></script>
+  <script>
+    I18N.add({
+      en: {
+        'e.intro': 'Preview of Email 2, sent when the portrait is finished. The button opens the customer’s private collection.',
+        'e.when': 'Today, 10:14', 'e.to': 'To:',
+        'e.subject': '{dog}’s portrait is ready! 🎨',
+        'e.hand': 'it’s finished!', 'e.h': 'Meet the painted {dog}',
+        'e.p1': 'Hi {name}, we just put down the brush. {dog}’s portrait is finished, and we think it’s one of our favourites this month. Here it is, fresh off the easel.',
+        'e.pick.t': 'Pickup or delivery', 'e.pick.d': 'The paint needs 2 more days to dry. After that we’ll send you a pickup time, or ship it with track & trace.',
+        'e.up.t': 'Your portrait can also become…',
+        'e.up.d': 'We photographed {dog}’s painting in high resolution, so you can have it on a mug, stickers, a print or a t-shirt.',
+        'e.cta': 'Open {dog}’s collection', 'e.own': 'Your personal collection code:',
+        'e.offer': 'Order within 7 days: free shipping with code',
+        'e.sign': 'Warm regards and a scratch behind the ears for {dog},\nPootjes & Kunst',
+        'e.foot': 'You’re receiving this email because you ordered a portrait. Pootjes & Kunst · Limburg, NL',
+        'p.mug': 'Mug', 'p.sticker': 'Stickers', 'p.framed': 'Framed print', 'p.poster': 'Art print',
+      },
+      nl: {
+        'e.intro': 'Voorbeeld van e-mail 2, verstuurd als het portret klaar is. De knop opent de eigen collectie van de klant.',
+        'e.when': 'Vandaag, 10:14', 'e.to': 'Aan:',
+        'e.subject': 'Het portret van {dog} is klaar! 🎨',
+        'e.hand': 'het is af!', 'e.h': 'Maak kennis met de geschilderde {dog}',
+        'e.p1': 'Hoi {name}, we hebben net het penseel neergelegd. Het portret van {dog} is klaar, en het is een van onze favorieten deze maand. Hier is het, vers van de ezel.',
+        'e.pick.t': 'Ophalen of bezorgen', 'e.pick.d': 'De verf moet nog 2 dagen drogen. Daarna sturen we je een ophaalmoment, of we versturen het met track & trace.',
+        'e.up.t': 'Je portret kan ook worden…',
+        'e.up.d': 'We hebben het schilderij van {dog} in hoge resolutie gefotografeerd, zodat je het ook op een mok, stickers, een print of een T-shirt kunt krijgen.',
+        'e.cta': 'Open de collectie van {dog}', 'e.own': 'Je persoonlijke code voor de collectie:',
+        'e.offer': 'Bestel binnen 7 dagen: gratis verzending met code',
+        'e.sign': 'Hartelijke groet en een aai achter de oren voor {dog},\nPootjes & Kunst',
+        'e.foot': 'Je ontvangt deze e-mail omdat je een portret hebt besteld. Pootjes & Kunst · Limburg, NL',
+        'p.mug': 'Mok', 'p.sticker': 'Stickers', 'p.framed': 'Ingelijste print', 'p.poster': 'Kunstprint',
+      },
+    });
+
+    boot(() => {
+      const k = currentDog(), d = DOGS[k], name = customerName();
+      document.getElementById('switch').innerHTML = dogSwitcher(k, 'email.html');
+      const paint = () => {
+        const v = { dog: d.name, name };
+        const $ = s => document.querySelector(s);
+        $('#e-subject').textContent = I18N.t('e.subject', v);
+        $('#e-to').textContent = (Store.get('order', null)?.email) || 'anna@example.nl';
+        $('#e-h').textContent = I18N.t('e.h', v);
+        $('#e-hero').src = d.hero; $('#e-hero').alt = d.name;
+        $('#e-p1').textContent = I18N.t('e.p1', v);
+        $('#e-up-d').textContent = I18N.t('e.up.d', v);
+        $('#e-cta').textContent = I18N.t('e.cta', v);
+        $('#e-cta').href = 'collection.html?code=' + codeFor(k);
+        $('#e-own-code').textContent = codeFor(k);
+        // in memory: only the painting, no gifts or offers
+        const quiet = !!Store.get('order', null)?.memory;
+        ['#e-gifts', '#e-own', '#e-cta'].forEach(s => { $(s).hidden = quiet; }); $('#e-code').parentElement.hidden = quiet;
+        $('#e-code').textContent = d.name.toUpperCase() + '7';
+        const sign = $('[data-i18n="e.sign"]'); sign.style.whiteSpace = 'pre-line'; sign.textContent = I18N.t('e.sign', v);
+        $('#e-products').innerHTML = ['mug', 'sticker', 'framed', 'poster'].map(p => `
+          <a href="collection.html?code=${codeFor(k)}" class="grid gap-1.5 rounded-xl bg-white p-2 hover:shadow-card">
+            <img src="assets/img/products/${p}_${k}.jpg" alt="" class="rounded-lg aspect-square object-cover w-full">
+            <span class="text-sm font-semibold text-center">${I18N.t('p.' + p)}</span></a>`).join('');
+      };
+      document.addEventListener('langchange', paint);
+    });
+  </script>
+</body>
+</html>

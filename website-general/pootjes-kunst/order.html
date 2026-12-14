@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order your portrait · Pootjes & Kunst</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-brand="pootjes" data-step="3" class="bg-cream-light text-choco-dark font-body antialiased">
+  <div id="site-header" data-minimal="1"></div>
+
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid gap-8">
+    <div class="grid gap-2">
+      <a href="index.html" class="text-sm text-choco hover:text-pink-ink" data-i18n="o.back"></a>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-balance" data-i18n="o.title"></h1>
+      <p class="text-choco max-w-2xl" data-i18n="o.sub"></p>
+    </div>
+
+    <form id="order-form" novalidate class="grid lg:grid-cols-[1fr_360px] gap-8 items-start">
+      <div class="grid gap-6">
+
+        <!-- 1 portrait -->
+        <fieldset class="rounded-2xl bg-white/70 border border-sand/70 p-5 sm:p-6 grid gap-4">
+          <legend class="sr-only" data-i18n="o.s1"></legend>
+          <h2 class="font-display font-bold text-xl flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-pink-ink text-white text-sm">1</span><span data-i18n="o.s1"></span></h2>
+          <div class="grid sm:grid-cols-2 gap-4" role="radiogroup" id="tier-group">
+            <button type="button" role="radio" aria-checked="false" data-tier="mini" class="tier-card text-left rounded-xl border-2 border-sand bg-cream-light p-3 grid grid-cols-[88px_1fr] gap-3 items-center">
+              <img src="assets/img/work1.jpg" alt="" class="rounded-lg aspect-[4/5] object-cover w-full">
+              <span class="grid gap-1"><b class="font-display text-lg">Mini Portret</b><span class="text-sm text-choco" data-i18n="o.mini.d"></span><b class="text-pink-ink" data-price="mini"></b></span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-tier="signature" class="tier-card text-left rounded-xl border-2 border-sand bg-cream-light p-3 grid grid-cols-[88px_1fr] gap-3 items-center">
+              <img src="assets/img/work5.jpg" alt="" class="rounded-lg aspect-[4/5] object-cover w-full">
+              <span class="grid gap-1"><b class="font-display text-lg">Signature Portret</b><span class="text-sm text-choco" data-i18n="o.sig.d"></span><b class="text-pink-ink" data-price="signature"></b></span>
+            </button>
+          </div>
+          <p class="text-sm text-pink-ink hidden" id="err-tier" data-i18n="o.err.tier"></p>
+        </fieldset>
+
+        <!-- 2 background -->
+        <fieldset class="rounded-2xl bg-white/70 border border-sand/70 p-5 sm:p-6 grid gap-4">
+          <legend class="sr-only" data-i18n="o.s2"></legend>
+          <h2 class="font-display font-bold text-xl flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-pink-ink text-white text-sm">2</span><span data-i18n="o.s2"></span></h2>
+          <div class="flex flex-wrap gap-4" role="radiogroup" id="bg-group"></div>
+          <p class="text-sm text-choco"><span data-i18n="o.bg.chosen"></span> <b id="bg-name"></b></p>
+        </fieldset>
+
+        <!-- 3 dog -->
+        <fieldset class="rounded-2xl bg-white/70 border border-sand/70 p-5 sm:p-6 grid gap-4">
+          <legend class="sr-only" data-i18n="o.s3"></legend>
+          <h2 class="font-display font-bold text-xl flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-pink-ink text-white text-sm">3</span><span data-i18n="o.s3"></span></h2>
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-sand bg-cream-light px-4 py-3 has-[:checked]:border-choco-dark has-[:checked]:bg-sand/35"><input type="checkbox" id="memory" class="mt-1 h-5 w-5 shrink-0 accent-pink-ink"><span class="grid"><b data-i18n="o.mem"></b><span class="text-sm text-choco" data-i18n="o.mem.d"></span></span></label>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.dog"></span>
+              <input id="dog-name" name="dog" required class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink " data-i18n-placeholder="o.dog.ph"></label>
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.breed"></span>
+              <input id="dog-breed" name="breed" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink " data-i18n-placeholder="o.breed.ph"></label>
+          </div>
+          <p class="rounded-xl bg-sand/35 px-4 py-3" data-i18n="o.photos"></p>
+          <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.notes"></span>
+            <textarea id="notes" rows="3" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink " data-i18n-placeholder="o.notes.ph"></textarea></label>
+        </fieldset>
+
+        <!-- 4 delivery -->
+        <fieldset class="rounded-2xl bg-white/70 border border-sand/70 p-5 sm:p-6 grid gap-4">
+          <legend class="sr-only" data-i18n="o.s4"></legend>
+          <h2 class="font-display font-bold text-xl flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-pink-ink text-white text-sm">4</span><span data-i18n="o.s4"></span></h2>
+          <div class="grid sm:grid-cols-2 gap-3" id="ship-group">
+            <label class="flex items-center gap-3 rounded-xl border border-sand bg-cream-light px-4 py-3 cursor-pointer has-[:checked]:border-pink has-[:checked]:bg-pink-soft/60"><input type="radio" name="ship" value="pickup" class="accent-pink" checked><span class="grid"><b class="text-sm" data-i18n="o.ship.pickup"></b><span class="text-sm text-choco" data-i18n="o.ship.pickup.d"></span></span></label>
+            <label class="flex items-center gap-3 rounded-xl border border-sand bg-cream-light px-4 py-3 cursor-pointer has-[:checked]:border-pink has-[:checked]:bg-pink-soft/60"><input type="radio" name="ship" value="nl" class="accent-pink"><span class="grid"><b class="text-sm" data-i18n="o.ship.nl"></b><span class="text-sm text-choco" data-ship-price="nl"></span></span></label>
+            <label class="flex items-center gap-3 rounded-xl border border-sand bg-cream-light px-4 py-3 cursor-pointer has-[:checked]:border-pink has-[:checked]:bg-pink-soft/60"><input type="radio" name="ship" value="be" class="accent-pink"><span class="grid"><b class="text-sm" data-i18n="o.ship.be"></b><span class="text-sm text-choco" data-ship-price="be"></span></span></label>
+            <label class="flex items-center gap-3 rounded-xl border border-sand bg-cream-light px-4 py-3 cursor-pointer has-[:checked]:border-pink has-[:checked]:bg-pink-soft/60"><input type="radio" name="ship" value="de" class="accent-pink"><span class="grid"><b class="text-sm" data-i18n="o.ship.de"></b><span class="text-sm text-choco" data-ship-price="de"></span></span></label>
+          </div>
+          <div id="address" class="grid sm:grid-cols-[2fr_1fr] gap-4" hidden>
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.street"></span><input id="street" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.zip"></span><input id="zip" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+            <label class="grid gap-1.5 text-sm font-semibold sm:col-span-2"><span data-i18n="o.city"></span><input id="city" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+          </div>
+        </fieldset>
+
+        <!-- 5 contact -->
+        <fieldset class="rounded-2xl bg-white/70 border border-sand/70 p-5 sm:p-6 grid gap-4">
+          <legend class="sr-only" data-i18n="o.s5"></legend>
+          <h2 class="font-display font-bold text-xl flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-pink-ink text-white text-sm">5</span><span data-i18n="o.s5"></span></h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.name"></span><input id="cust-name" required class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.email"></span><input id="cust-email" type="email" required class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+            <label class="grid gap-1.5 text-sm font-semibold"><span data-i18n="o.phone"></span><input id="cust-phone" type="tel" class="rounded-lg border border-choco bg-white px-3 py-3 font-normal focus:border-pink "></label>
+          </div>
+          <label class="flex items-start gap-3 text-sm"><input id="consent" type="checkbox" class="mt-1 accent-pink"><span data-i18n="o.consent"></span></label>
+          <label class="flex items-start gap-3 text-sm"><input id="terms" type="checkbox" class="mt-1 accent-pink"><span data-i18n="o.terms"></span></label>
+          <p class="text-sm text-pink-ink hidden" id="err-fields" data-i18n="o.err.fields"></p>
+        </fieldset>
+      </div>
+
+      <!-- summary -->
+      <aside class="lg:sticky lg:top-24 rounded-2xl bg-choco-dark text-cream-light p-6 grid gap-5">
+        <h2 class="font-display font-bold text-xl" data-i18n="o.sum"></h2>
+        <div class="grid grid-cols-[64px_1fr] gap-3 items-center">
+          <div id="sum-swatch" class="h-20 w-16 rounded-md border-4 border-cream-light/90 bg-pink-soft grid place-items-center overflow-hidden"></div>
+          <div class="grid">
+            <b id="sum-tier" class="font-display text-lg"></b>
+            <span id="sum-meta" class="text-sm text-cream/80"></span>
+          </div>
+        </div>
+        <dl class="grid gap-2 text-sm tabular-nums">
+          <div class="flex justify-between"><dt data-i18n="o.sum.portrait"></dt><dd id="sum-price">–</dd></div>
+          <div class="flex justify-between"><dt data-i18n="o.sum.ship"></dt><dd id="sum-ship">–</dd></div>
+          <div class="flex justify-between border-t border-cream/20 pt-3 text-base font-bold"><dt data-i18n="o.sum.total"></dt><dd id="sum-total">–</dd></div>
+          <div class="text-sm text-cream/60" data-i18n="o.sum.vat"></div>
+        </dl>
+        <button type="submit" class="rounded-full bg-pink-ink px-6 py-3.5 font-semibold text-white hover:bg-choco-dark" data-i18n="o.pay"></button>
+        <div class="flex flex-wrap gap-2 text-sm font-semibold">
+          <span class="rounded bg-white/10 px-2 py-1">iDEAL</span><span class="rounded bg-white/10 px-2 py-1">Bancontact</span><span class="rounded bg-white/10 px-2 py-1">Visa</span><span class="rounded bg-white/10 px-2 py-1">Mastercard</span>
+        </div>
+        <p class="text-sm text-cream/70" data-i18n="o.sum.secure"></p>
+      </aside>
+    </form>
+  </main>
+
+  <!-- simulated checkout -->
+  <div id="checkout" class="fixed inset-0 z-50 bg-choco-dark/60 backdrop-blur-sm grid place-items-center p-4" hidden>
+    <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="co-title">
+      <div class="flex items-center justify-between bg-[#F6F8FA] px-5 py-3 border-b">
+        <span class="text-sm font-semibold uppercase tracking-wider text-slate-500" data-i18n="co.sim"></span>
+        <button type="button" id="co-close" class="text-slate-500 hover:text-slate-800 text-xl leading-none" aria-label="Close">×</button>
+      </div>
+      <div class="p-6 grid gap-5" id="co-body">
+        <div class="flex items-center gap-3">
+          <img src="assets/img/logo.png" alt="" class="h-10 w-10">
+          <div class="grid"><span class="text-sm text-slate-500">Pootjes &amp; Kunst</span><b id="co-title" class="text-2xl text-slate-900 tabular-nums"></b></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-sm font-semibold" role="radiogroup" id="co-methods">
+          <button type="button" class="opt rounded-lg border border-slate-300 px-3 py-2.5 text-slate-800" data-m="ideal" aria-pressed="true">iDEAL</button>
+          <button type="button" class="opt rounded-lg border border-slate-300 px-3 py-2.5 text-slate-800" data-m="bancontact" aria-pressed="false">Bancontact</button>
+          <button type="button" class="opt rounded-lg border border-slate-300 px-3 py-2.5 text-slate-800" data-m="card" aria-pressed="false" data-i18n="co.card"></button>
+        </div>
+        <label class="grid gap-1.5 text-sm font-medium text-slate-700" id="co-bank"><span data-i18n="co.bank"></span>
+          <select class="rounded-lg border border-slate-300 px-3 py-2.5"><option>ING</option><option>Rabobank</option><option>ABN AMRO</option><option>SNS</option><option>ASN Bank</option><option>bunq</option></select>
+        </label>
+        <div class="grid gap-3 hidden" id="co-card">
+          <input class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm" value="4242 4242 4242 4242" aria-label="Card number">
+          <div class="grid grid-cols-2 gap-3"><input class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm" value="12 / 29" aria-label="Expiry"><input class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm" value="123" aria-label="CVC"></div>
+        </div>
+        <button type="button" id="co-pay" class="rounded-lg bg-[#635BFF] px-4 py-3 font-semibold text-white hover:bg-[#5147e8]"></button>
+        <p class="text-center text-sm text-slate-500" data-i18n="co.note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/family.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    I18N.add({
+      en: {
+        'o.back': '← Back to the homepage',
+        'o.title': 'Order your painting',
+        'o.mem': 'This portrait is in memory of my pet', 'o.mem.d': 'Older photos are fine, and we’ll help you choose. We’ll also keep our messages calm, with no gift offers.',
+        'o.sub': 'Takes about 2 minutes. After that, Lioba contacts you about the photos.',
+        'o.s1': 'Choose your portrait', 'o.mini.d': 'Small canvas on an easel · 1–2 weeks', 'o.sig.d': '40 × 50 cm, framed · 3–4 weeks',
+        'o.s2': 'Background colour', 'o.bg.chosen': 'Selected:',
+        'bg.pink': 'Pootjes pink', 'bg.blue': 'Sky blue', 'bg.sand': 'Sand', 'bg.orange': 'Sunset orange', 'bg.lime': 'Lime', 'bg.teal': 'Deep teal', 'bg.artist': 'Artist’s choice',
+        'o.s3': 'About your pet', 'o.dog': 'Pet’s name *', 'o.dog.ph': 'e.g. Bruno', 'o.breed': 'Animal or breed', 'o.breed.ph': 'e.g. Boxer, tabby cat',
+        'o.photos': 'You don’t need to upload photos. After your order, Lioba contacts you personally and you choose the best photos together.',
+        'o.notes': 'Anything we should know?', 'o.notes.ph': 'Favourite toy, a scar on the left ear, a second pet…',
+        'o.s4': 'Delivery', 'o.ship.pickup': 'Pick up in Limburg', 'o.ship.pickup.d': 'Free · by appointment', 'o.ship.nl': 'Netherlands', 'o.ship.be': 'Belgium', 'o.ship.de': 'Germany',
+        'o.street': 'Street and number', 'o.zip': 'Postcode', 'o.city': 'City',
+        'o.s5': 'Your details', 'o.name': 'Your name *', 'o.email': 'Email *', 'o.phone': 'Phone (for WhatsApp updates)',
+        'o.consent': 'You may show my portrait on Instagram and the website.',
+        'o.terms': 'I agree to the terms. I understand portraits are made to order and can’t be returned. *',
+        'o.sum': 'Your order', 'o.sum.portrait': 'Portrait', 'o.sum.ship': 'Shipping', 'o.sum.total': 'Total', 'o.sum.vat': 'All prices incl. VAT.',
+        'o.pay': 'Continue to payment', 'o.sum.secure': 'Payments are handled securely by Stripe. In this demo nothing is charged.',
+        'o.pick': 'Choose a portrait', 'o.free': 'Free',
+        'o.err.tier': 'Choose Mini or Signature to continue.', 'o.err.fields': 'Fill in the fields marked * and accept the terms.',
+        'co.sim': 'Stripe Checkout · simulated', 'co.card': 'Card', 'co.bank': 'Choose your bank', 'co.pay': 'Pay {amount}', 'co.paying': 'Processing…',
+        'co.note': 'Demo: no payment is made and no data is sent.',
+      },
+      nl: {
+        'o.back': '← Terug naar de homepage',
+        'o.title': 'Bestel je schilderij',
+        'o.mem': 'Dit portret is ter herinnering aan mijn huisdier', 'o.mem.d': 'Oudere foto’s zijn prima en we helpen je kiezen. We houden onze berichten rustig, zonder aanbiedingen.',
+        'o.sub': 'Duurt ongeveer 2 minuten. Daarna neemt Lioba contact met je op over de foto’s.',
+        'o.s1': 'Kies je portret', 'o.mini.d': 'Klein doek op een ezeltje · 1–2 weken', 'o.sig.d': '40 × 50 cm, ingelijst · 3–4 weken',
+        'o.s2': 'Achtergrondkleur', 'o.bg.chosen': 'Gekozen:',
+        'bg.pink': 'Pootjes-roze', 'bg.blue': 'Hemelsblauw', 'bg.sand': 'Zand', 'bg.orange': 'Zonsondergang-oranje', 'bg.lime': 'Limoen', 'bg.teal': 'Diep petrol', 'bg.artist': 'Keuze van de kunstenaar',
+        'o.s3': 'Over je huisdier', 'o.dog': 'Naam van je huisdier *', 'o.dog.ph': 'bijv. Bruno', 'o.breed': 'Dier of ras', 'o.breed.ph': 'bijv. Boxer, cyperse kat',
+        'o.photos': 'Je hoeft geen foto’s te uploaden. Na je bestelling neemt Lioba persoonlijk contact met je op en kiezen jullie samen de beste foto’s.',
+        'o.notes': 'Moeten we nog iets weten?', 'o.notes.ph': 'Lievelingsspeeltje, een litteken op het linkeroor, een tweede dier…',
+        'o.s4': 'Levering', 'o.ship.pickup': 'Ophalen in Limburg', 'o.ship.pickup.d': 'Gratis · op afspraak', 'o.ship.nl': 'Nederland', 'o.ship.be': 'België', 'o.ship.de': 'Duitsland',
+        'o.street': 'Straat en huisnummer', 'o.zip': 'Postcode', 'o.city': 'Plaats',
+        'o.s5': 'Jouw gegevens', 'o.name': 'Je naam *', 'o.email': 'E-mail *', 'o.phone': 'Telefoon (voor WhatsApp-updates)',
+        'o.consent': 'Jullie mogen mijn portret laten zien op Instagram en de website.',
+        'o.terms': 'Ik ga akkoord met de voorwaarden. Ik begrijp dat portretten op maat worden gemaakt en niet retour kunnen. *',
+        'o.sum': 'Je bestelling', 'o.sum.portrait': 'Portret', 'o.sum.ship': 'Verzending', 'o.sum.total': 'Totaal', 'o.sum.vat': 'Alle prijzen incl. btw.',
+        'o.pay': 'Verder naar betalen', 'o.sum.secure': 'Betalingen worden veilig verwerkt door Stripe. In deze demo wordt niets afgeschreven.',
+        'o.pick': 'Kies een portret', 'o.free': 'Gratis',
+        'o.err.tier': 'Kies Mini of Signature om verder te gaan.', 'o.err.fields': 'Vul de velden met * in en ga akkoord met de voorwaarden.',
+        'co.sim': 'Stripe Checkout · gesimuleerd', 'co.card': 'Kaart', 'co.bank': 'Kies je bank', 'co.pay': 'Betaal {amount}', 'co.paying': 'Bezig met verwerken…',
+        'co.note': 'Demo: er wordt niets betaald en er worden geen gegevens verstuurd.',
+      },
+    });
+
+    const BGS = [
+      ['pink', '#F7A8D0'], ['blue', '#A9CFE0'], ['sand', '#DABCA3'], ['orange', '#F6A66A'], ['lime', '#CFE38A'], ['teal', '#1F4E5A'],
+      ['artist', 'conic-gradient(#F7A8D0,#A9CFE0,#CFE38A,#F6A66A,#F7A8D0)'],
+    ];
+    const state = { tier: null, bg: 'pink' };
+    const $ = s => document.querySelector(s);
+
+    function shipValue() { return document.querySelector('input[name=ship]:checked').value; }
+
+    function renderSummary() {
+      document.querySelectorAll('[data-price]').forEach(el => el.textContent = money(PRICES.tiers[el.dataset.price]));
+      document.querySelectorAll('[data-ship-price]').forEach(el => el.textContent = money(PRICES.shipping[el.dataset.shipPrice]));
+      const bg = BGS.find(b => b[0] === state.bg);
+      $('#bg-name').textContent = I18N.t('bg.' + state.bg);
+      $('#sum-swatch').style.background = bg[1];
+      $('#sum-tier').textContent = state.tier ? (state.tier === 'mini' ? 'Mini Portret' : 'Signature Portret') : I18N.t('o.pick');
+      const dog = $('#dog-name').value.trim();
+      $('#sum-meta').textContent = [dog, I18N.t('bg.' + state.bg)].filter(Boolean).join(' · ');
+      const ship = PRICES.shipping[shipValue()];
+      const price = state.tier ? PRICES.tiers[state.tier] : 0;
+      $('#sum-price').textContent = state.tier ? money(price) : '–';
+      $('#sum-ship').textContent = ship === 0 ? I18N.t('o.free') : money(ship);
+      $('#sum-total').textContent = state.tier ? money(price + ship) : '–';
+      $('#address').hidden = shipValue() === 'pickup';
+    }
+
+    function setTier(t) {
+      state.tier = t;
+      document.querySelectorAll('[data-tier]').forEach(b => b.setAttribute('aria-checked', b.dataset.tier === t));
+      $('#err-tier').classList.add('hidden');
+      renderSummary();
+    }
+
+    boot(() => {
+      // background swatches
+      $('#bg-group').innerHTML = BGS.map(([k, c]) => `
+        <button type="button" role="radio" aria-checked="${k === state.bg}" data-bg="${k}" class="swatch grid justify-items-center gap-1.5 rounded-full">
+          <span class="h-12 w-12 rounded-full border border-choco/20" style="background:${c}"></span>
+          <span class="text-sm text-choco w-16 text-center leading-tight" data-i18n="bg.${k}"></span>
+        </button>`).join('');
+      $('#bg-group').addEventListener('click', e => {
+        const b = e.target.closest('[data-bg]'); if (!b) return;
+        state.bg = b.dataset.bg;
+        document.querySelectorAll('[data-bg]').forEach(x => x.setAttribute('aria-checked', x === b));
+        renderSummary();
+      });
+
+      document.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => setTier(b.dataset.tier)));
+      const q = new URLSearchParams(location.search).get('tier');
+      if (q && PRICES.tiers[q]) setTier(q);
+      $('#memory').checked = new URLSearchParams(location.search).has('memory');
+
+
+      document.querySelectorAll('input[name=ship]').forEach(r => r.addEventListener('change', renderSummary));
+      $('#dog-name').addEventListener('input', renderSummary);
+      document.addEventListener('langchange', renderSummary);
+      renderSummary();
+
+      // submit → validate → simulated Stripe checkout
+      $('#order-form').addEventListener('submit', e => {
+        e.preventDefault();
+        let ok = true;
+        if (!state.tier) { $('#err-tier').classList.remove('hidden'); ok = false; }
+        const req = ['#dog-name', '#cust-name', '#cust-email'];
+        const missing = req.filter(s => !$(s).value.trim()).length || !$('#terms').checked;
+        $('#err-fields').classList.toggle('hidden', !missing);
+        req.forEach(s => $(s).classList.toggle('border-pink', !$(s).value.trim()));
+        if (missing) ok = false;
+        if (!ok) { document.querySelector('.text-pink-ink:not(.hidden)')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        const total = PRICES.tiers[state.tier] + PRICES.shipping[shipValue()];
+        $('#co-title').textContent = money(total);
+        $('#co-pay').textContent = I18N.t('co.pay', { amount: money(total) });
+        $('#checkout').hidden = false;
+      });
+
+      $('#co-close').onclick = () => { $('#checkout').hidden = true; };
+      $('#co-methods').addEventListener('click', e => {
+        const b = e.target.closest('[data-m]'); if (!b) return;
+        document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        $('#co-bank').classList.toggle('hidden', b.dataset.m !== 'ideal');
+        $('#co-card').classList.toggle('hidden', b.dataset.m !== 'card');
+      });
+      $('#co-pay').onclick = () => {
+        $('#co-pay').textContent = I18N.t('co.paying'); $('#co-pay').disabled = true;
+        const id = 'PK-' + (1040 + Math.floor(Math.random() * 60));
+        Store.set('order', {
+          id, memory: $('#memory').checked, tier: state.tier, bg: state.bg,
+          dog: $('#dog-name').value.trim(), breed: $('#dog-breed').value.trim(),
+          name: $('#cust-name').value.trim(), email: $('#cust-email').value.trim(),
+          ship: shipValue(), total: PRICES.tiers[state.tier] + PRICES.shipping[shipValue()],
+          date: new Date().toISOString(),
+        });
+        setTimeout(() => { location.href = 'order-confirmed.html'; }, 1200);
+      };
+    });
+  </script>
+</body>
+</html>
