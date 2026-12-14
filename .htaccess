@@ -1,0 +1,5 @@
+# Hostinger: keep the working files private
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(marcas|\.git)(/|$) - [F,L]
+RewriteRule \.md$ - [F,L]

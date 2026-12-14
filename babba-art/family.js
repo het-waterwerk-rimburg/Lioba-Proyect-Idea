@@ -3,7 +3,7 @@
 (() => {
   const brand = document.body.dataset.brand;
   const sites = [
-    ['studio', 'Studio Lioba', 'Studio', '../studio-lioba/index.html'],
+    ['studio', 'Studio Lioba', 'Studio', '../index.html'],
     ['pootjes', 'Pootjes & Kunst', 'Pootjes', '../pootjes-kunst/index.html'],
     ['babba', 'Babba Art', 'Babba Art', '../babba-art/index.html'],
     ['lioba', 'Lioba Art', 'Lioba Art', '../lioba-art/index.html'],

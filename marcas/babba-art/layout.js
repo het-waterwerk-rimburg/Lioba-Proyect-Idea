@@ -22,5 +22,5 @@ const agendaItem = w => {
     <nav aria-label="Menu">${links}</nav>
     <div class="langs" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button></div></div>`;
   document.querySelector('.foot').innerHTML = `<div class="wrap"><div class="stack"><img src="img/logo.png" alt="" width="700" height="700" style="width:6.5rem"><small data-en="Babba Art is part of Studio Lioba. Demo: dates and prices are examples and bookings are simulated.">Babba Art is een onderdeel van Studio Lioba. Demo: data en prijzen zijn voorbeelden en reserveringen zijn gesimuleerd.</small></div>
-    <ul>${links.match(/<a.*?<\/a>/g).map(a => `<li>${a.replace('aria-current="page"', '')}</li>`).join('')}<li><a href="../index.html">Studio Lioba</a></li><li><a href="../index.html#lioba" data-en="About Lioba">Over Lioba</a></li></ul></div>`;
+    <ul>${links.match(/<a.*?<\/a>/g).map(a => `<li>${a.replace('aria-current="page"', '')}</li>`).join('')}<li><a href="../studio-lioba/index.html">Studio Lioba</a></li><li><a href="../studio-lioba/index.html#lioba" data-en="About Lioba">Over Lioba</a></li></ul></div>`;
 })();
