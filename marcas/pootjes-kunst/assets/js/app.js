@@ -2,7 +2,11 @@
    - EN / NL translations (data-i18n, data-i18n-placeholder, data-i18n-html)
    - Header and footer (the bar above them is family.js)
    - Small helpers: money formatting, session storage for the demo order
-   Nothing here sends data anywhere: forms, payments and POD orders are simulated. */
+   - sendOrder: sends the order forms. There are no payments on this site. */
+
+/* Address that receives the orders (a form service or a script on the server).
+   Empty = demo: the forms work, but nothing is sent to anyone. */
+const ORDER_URL = '';
 
 const I18N = {
   dict: { en: {}, nl: {} },
@@ -43,7 +47,7 @@ I18N.add({
     'nav.paintings': 'Paintings', 'nav.gifts': 'Gifts', 'nav.memory': 'In memory', 'nav.how': 'How it works', 'nav.about': 'The artist',
     'nav.collection': 'My collection', 'nav.cta': 'Order a painting', 'nav.menu': 'Main menu', 'nav.cart': 'Open cart',
     'foot.tag': 'Hand-painted pet portraits from Limburg.',
-    'foot.note': 'Prototype: forms, payments and print orders are simulated. No data is sent.',
+    'foot.note': 'Prototype: orders are not sent yet.',
     'foot.links': 'Pages',
     'vat': 'incl. VAT',
   },
@@ -51,7 +55,7 @@ I18N.add({
     'nav.paintings': 'Schilderijen', 'nav.gifts': 'Cadeaus', 'nav.memory': 'Ter herinnering', 'nav.how': 'Hoe het werkt', 'nav.about': 'De kunstenaar',
     'nav.collection': 'Mijn collectie', 'nav.cta': 'Bestel een schilderij', 'nav.menu': 'Hoofdmenu', 'nav.cart': 'Open winkelmand',
     'foot.tag': 'Handgeschilderde huisdierportretten uit Limburg.',
-    'foot.note': 'Prototype: formulieren, betalingen en printbestellingen zijn gesimuleerd. Er worden geen gegevens verstuurd.',
+    'foot.note': 'Prototype: bestellingen worden nog niet verstuurd.',
     'foot.links': 'Pagina\'s',
     'vat': 'incl. btw',
   },
@@ -60,7 +64,6 @@ I18N.add({
 /* ---------- prices (incl. VAT, EUR) ---------- */
 const PRICES = {
   tiers: { mini: 54.50, signature: 272.50 },          // €50 / €250 excl. 9% VAT
-  shipping: { pickup: 0, nl: 6.95, be: 9.95, de: 9.95 },
 };
 
 function money(n) {
@@ -72,6 +75,21 @@ const Store = {
   get(k, fallback) { try { const v = sessionStorage.getItem('pk-' + k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
   set(k, v) { try { sessionStorage.setItem('pk-' + k, JSON.stringify(v)); } catch (e) {} },
 };
+
+/* ---------- orders ---------- */
+/* e.g. PK-261216-K7QD: date plus four characters without look-alikes (no 0/O, 1/I) */
+function orderId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const tail = [...crypto.getRandomValues(new Uint8Array(4))].map(n => chars[n % chars.length]).join('');
+  return 'PK-' + new Date().toISOString().slice(2, 10).replaceAll('-', '') + '-' + tail;
+}
+
+/* Rejects when the order did not arrive, so the page can keep the form and say so. */
+async function sendOrder(fields) {
+  if (!ORDER_URL) return;
+  const res = await fetch(ORDER_URL, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(fields) });
+  if (!res.ok) throw new Error('Order not delivered: ' + res.status);
+}
 
 /* ---------- layout pieces ---------- */
 const hasBag = () => typeof Bag !== 'undefined';
@@ -116,7 +134,7 @@ function renderFooter() {
         <div>
           <p class="font-display font-bold text-choco-dark">Pootjes &amp; Kunst</p>
           <p class="text-sm text-choco" data-i18n="foot.tag"></p>
-          <p class="text-sm text-choco mt-2 max-w-md" data-i18n="foot.note"></p>
+          ${ORDER_URL ? '' : '<p class="text-sm text-choco mt-2 max-w-md" data-i18n="foot.note"></p>'}
         </div>
       </div>
       <nav class="grid gap-x-10 sm:grid-cols-2" data-i18n-label="foot.links">

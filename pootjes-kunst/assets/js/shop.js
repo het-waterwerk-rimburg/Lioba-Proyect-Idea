@@ -1,8 +1,9 @@
 /* Pootjes & Kunst: gift shop (print on demand)
    - CATALOG: the only place where gift prices and options live
    - Product pictures: photos of mockups, or SVG drawings that follow the chosen colour
-   - Bag: cart drawer and simulated checkout, shared by every shop page
-   Load after app.js and dogs.js. Nothing here sends data anywhere. */
+   - Bag: cart drawer and order form, shared by every shop page. No payments: the order goes
+     out through sendOrder (app.js)
+   Load after app.js and dogs.js. */
 
 I18N.add({
   en: {
@@ -24,11 +25,14 @@ I18N.add({
     'b.added': 'Added to your cart', 'b.remove': 'Remove', 'b.less': 'One less', 'b.more': 'One more',
     'b.code': 'Discount code', 'b.apply': 'Apply', 'b.code.ok': 'Free shipping applied.', 'b.code.bad': 'That code doesn’t work. Check the spelling in your email.',
     'b.sub': 'Subtotal', 'b.ship': 'Shipping', 'b.total': 'Total', 'b.free': 'Free',
-    'b.until': 'Spend {amount} more for free shipping.', 'b.pay': 'Go to payment',
-    'b.sim': 'Payment · demo', 'b.bank': 'Choose your bank', 'b.paynow': 'Pay {amount}', 'b.paying': 'One moment…',
-    'b.note': 'This is a demo. No payment is made and no data is sent.',
-    'b.done': 'Thank you for your order', 'b.done.d': 'Order {id}. We’ll email you as soon as it ships.',
-    'b.d1': 'Payment received', 'b.d2': 'Painting sent to the print studio', 'b.d3': 'Printed for you: 2–5 working days', 'b.d4': 'Shipped to your door',
+    'b.until': 'Spend {amount} more for free shipping.', 'b.pay': 'Place order',
+    'b.form': 'Your details', 'b.send': 'Send order', 'b.sending': 'Sending…',
+    'b.nopay': 'You don’t pay anything now. Lioba contacts you to confirm your order.',
+    'b.err': 'Your order couldn’t be sent. Check your internet connection and try again.',
+    'f.name': 'Your name *', 'f.email': 'Email *', 'f.phone': 'Phone', 'f.street': 'Street and number *', 'f.zip': 'Postcode *', 'f.city': 'City *',
+    'f.country': 'Country', 'f.nl': 'Netherlands', 'f.be': 'Belgium', 'f.de': 'Germany', 'f.notes': 'Anything we should know?',
+    'b.done': 'Thank you for your order', 'b.done.d': 'Order {id}. This is what happens next:',
+    'b.d1': 'Lioba contacts you to confirm your order', 'b.d2': 'Your gifts are printed: 2–5 working days', 'b.d3': 'Shipped to your door',
     'b.back': 'Continue shopping',
   },
   nl: {
@@ -50,11 +54,14 @@ I18N.add({
     'b.added': 'Toegevoegd aan je winkelmand', 'b.remove': 'Verwijderen', 'b.less': 'Eén minder', 'b.more': 'Eén meer',
     'b.code': 'Kortingscode', 'b.apply': 'Toepassen', 'b.code.ok': 'Gratis verzending toegepast.', 'b.code.bad': 'Deze code werkt niet. Controleer de spelling in je e-mail.',
     'b.sub': 'Subtotaal', 'b.ship': 'Verzending', 'b.total': 'Totaal', 'b.free': 'Gratis',
-    'b.until': 'Nog {amount} tot gratis verzending.', 'b.pay': 'Naar betalen',
-    'b.sim': 'Betaling · demo', 'b.bank': 'Kies je bank', 'b.paynow': 'Betaal {amount}', 'b.paying': 'Een moment…',
-    'b.note': 'Dit is een demo. Er wordt niets betaald en er worden geen gegevens verstuurd.',
-    'b.done': 'Bedankt voor je bestelling', 'b.done.d': 'Bestelling {id}. We mailen je zodra het onderweg is.',
-    'b.d1': 'Betaling ontvangen', 'b.d2': 'Schilderij naar de drukkerij gestuurd', 'b.d3': 'Voor jou gedrukt: 2–5 werkdagen', 'b.d4': 'Verzonden naar je huis',
+    'b.until': 'Nog {amount} tot gratis verzending.', 'b.pay': 'Bestellen',
+    'b.form': 'Jouw gegevens', 'b.send': 'Bestelling versturen', 'b.sending': 'Bezig met versturen…',
+    'b.nopay': 'Je betaalt nu niets. Lioba neemt contact met je op om je bestelling te bevestigen.',
+    'b.err': 'Je bestelling kon niet worden verstuurd. Controleer je internetverbinding en probeer het opnieuw.',
+    'f.name': 'Je naam *', 'f.email': 'E-mail *', 'f.phone': 'Telefoon', 'f.street': 'Straat en huisnummer *', 'f.zip': 'Postcode *', 'f.city': 'Plaats *',
+    'f.country': 'Land', 'f.nl': 'Nederland', 'f.be': 'België', 'f.de': 'Duitsland', 'f.notes': 'Moeten we nog iets weten?',
+    'b.done': 'Bedankt voor je bestelling', 'b.done.d': 'Bestelling {id}. Zo gaat het verder:',
+    'b.d1': 'Lioba neemt contact met je op om je bestelling te bevestigen', 'b.d2': 'Je cadeaus worden gedrukt: 2–5 werkdagen', 'b.d3': 'Verzonden naar je huis',
     'b.back': 'Verder winkelen',
   },
 });
@@ -151,7 +158,7 @@ const Shop = {
   },
 };
 
-/* ---------- cart and simulated checkout ---------- */
+/* ---------- cart and order form ---------- */
 const Bag = {
   items: [], free: false,
   el: id => document.getElementById('bag-' + id),
@@ -180,19 +187,27 @@ const Bag = {
         <button type="button" id="bag-pay" class="btn-main" data-i18n="b.pay"></button>
       </div>
     </dialog>
-    <dialog id="bag-checkout" class="bag-checkout w-full max-w-md rounded-2xl bg-cream-light p-0 text-choco-dark" aria-labelledby="bag-sim">
-      <div class="flex items-center justify-between border-b border-sand px-5 py-3"><b id="bag-sim" data-i18n="b.sim"></b>
+    <dialog id="bag-checkout" class="bag-checkout w-full max-w-md rounded-2xl bg-cream-light p-0 text-choco-dark" aria-labelledby="bag-form-title">
+      <div class="flex items-center justify-between border-b border-sand px-5 py-3"><h2 id="bag-form-title" class="font-display text-2xl font-bold" data-i18n="b.form"></h2>
         <button type="button" data-bag-close class="min-h-12 px-3 font-semibold underline underline-offset-4" data-i18n="b.close"></button></div>
-      <div id="bag-step-pay" class="grid gap-5 p-6">
-        <p id="bag-amount" class="font-display text-4xl font-extrabold tabular-nums"></p>
-        <label class="grid gap-1.5 font-semibold"><span>iDEAL · <span data-i18n="b.bank"></span></span>
-          <select class="min-h-12 rounded-lg border border-choco bg-white px-3 font-normal"><option>ING</option><option>Rabobank</option><option>ABN AMRO</option><option>SNS</option><option>bunq</option></select></label>
-        <button type="button" id="bag-paynow" class="btn-main"></button>
-        <p class="text-sm text-choco" data-i18n="b.note"></p>
-      </div>
+      <form id="bag-form" class="grid gap-4 p-6">
+        <p class="flex items-baseline justify-between text-xl font-bold"><span data-i18n="b.total"></span><span id="bag-amount" class="tabular-nums"></span></p>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.name"></span><input name="name" required autocomplete="name" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.email"></span><input name="email" type="email" required autocomplete="email" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.phone"></span><input name="phone" type="tel" autocomplete="tel" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.street"></span><input name="street" required autocomplete="street-address" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.zip"></span><input name="zip" required autocomplete="postal-code" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.city"></span><input name="city" required autocomplete="address-level2" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.country"></span>
+          <select name="country" autocomplete="country" class="min-h-12 w-full rounded-lg border border-choco bg-white px-3 font-normal"><option value="NL" data-i18n="f.nl"></option><option value="BE" data-i18n="f.be"></option><option value="DE" data-i18n="f.de"></option></select></label>
+        <label class="grid gap-1.5 font-semibold"><span data-i18n="f.notes"></span><textarea name="notes" rows="2" class="w-full rounded-lg border border-choco bg-white px-3 py-3 font-normal"></textarea></label>
+        <p id="bag-err" role="alert" class="font-semibold text-pink-ink" data-i18n="b.err" hidden></p>
+        <button id="bag-send" class="btn-main" data-i18n="b.send"></button>
+        <p class="text-sm text-choco" data-i18n="b.nopay"></p>
+      </form>
       <div id="bag-step-done" class="grid gap-5 p-6" hidden>
         <h2 class="font-display text-3xl font-extrabold text-balance" data-i18n="b.done"></h2><p id="bag-done-d"></p>
-        <ol class="grid list-decimal gap-2 pl-5"><li data-i18n="b.d1"></li><li data-i18n="b.d2"></li><li data-i18n="b.d3"></li><li data-i18n="b.d4"></li></ol>
+        <ol class="grid list-decimal gap-2 pl-5"><li data-i18n="b.d1"></li><li data-i18n="b.d2"></li><li data-i18n="b.d3"></li></ol>
         <a href="shop.html" class="btn-main" data-i18n="b.back"></a>
       </div>
     </dialog>`;
@@ -220,14 +235,7 @@ const Bag = {
       this.render();
     });
     this.el('pay').onclick = () => this.checkout();
-    this.el('paynow').onclick = e => {
-      e.target.disabled = true; e.target.textContent = I18N.t('b.paying');
-      setTimeout(() => {
-        this.el('done-d').textContent = I18N.t('b.done.d', { id: 'PK-G' + (200 + Math.floor(Math.random() * 99)) });
-        this.el('step-pay').hidden = true; this.el('step-done').hidden = false;
-        this.items = []; this.free = false; Store.set('bag-free', false); this.save();
-      }, 1000);
-    };
+    this.el('form').addEventListener('submit', e => { e.preventDefault(); this.send(); });
     document.addEventListener('langchange', () => { this.el('code-msg').textContent = ''; this.render(); });
   },
 
@@ -264,11 +272,26 @@ const Bag = {
     this.el('until').textContent = t.ship ? I18N.t('b.until', { amount: money(FREE_OVER - t.sub) }) : '';
   },
   checkout() {
-    const amount = money(this.totals().total);
     this.el('drawer').close();
-    this.el('amount').textContent = amount;
-    this.el('paynow').textContent = I18N.t('b.paynow', { amount }); this.el('paynow').disabled = false;
-    this.el('step-pay').hidden = false; this.el('step-done').hidden = true;
+    this.el('amount').textContent = money(this.totals().total);
+    this.el('form').hidden = false; this.el('form-title').style.visibility = ''; this.el('step-done').hidden = true; this.el('err').hidden = true;
     this.el('checkout').showModal();
+  },
+  /* The cart is only emptied once the order has really been delivered. */
+  async send() {
+    const btn = this.el('send'); if (btn.disabled) return;
+    const t = this.totals(), id = orderId();
+    btn.disabled = true; btn.textContent = I18N.t('b.sending'); this.el('err').hidden = true;
+    try {
+      await sendOrder({
+        id, type: 'gifts', lang: I18N.lang, ...Object.fromEntries(new FormData(this.el('form'))),
+        items: this.items.map(c => `${c.qty} x ${[Shop.name(c.id), DOGS[c.dog].name, ...Object.values(c.opts).map(Shop.label)].join(', ')}: ${(c.price * c.qty).toFixed(2)}`).join('\n'),
+        shipping: t.ship.toFixed(2), total: t.total.toFixed(2),
+      });
+      this.el('done-d').textContent = I18N.t('b.done.d', { id });
+      this.el('form').hidden = true; this.el('form-title').style.visibility = 'hidden'; this.el('step-done').hidden = false; this.el('checkout').scrollTop = 0;
+      this.items = []; this.free = false; Store.set('bag-free', false); this.save();
+    } catch (err) { this.el('err').hidden = false; }
+    btn.disabled = false; btn.textContent = I18N.t('b.send');
   },
 };

@@ -1,6 +1,6 @@
 # Proyecto Lioba
 
-Demo navegable de Studio Lioba y sus tres ramas, en neerlandés e inglés. Formularios, reservas y pagos son simulados: no se envía nada.
+Demo navegable de Studio Lioba y sus tres ramas, en neerlandés e inglés. Pootjes & Kunst funciona solo con pedidos por formulario, sin pagos. En las otras marcas, reservas y pagos son simulados. De momento no se envía nada.
 
 **Para verla, abre `index.html`.** La web completa está en la carpeta principal, lista para publicar.
 
@@ -30,6 +30,7 @@ En `marcas/pootjes-kunst`, si añades clases nuevas de Tailwind, ejecuta antes d
 
 ## Antes de hacerla real
 
+- **Recibir los pedidos de Pootjes:** hay que poner en `ORDER_URL` (`marcas/pootjes-kunst/assets/js/app.js`) la dirección que los recibe, por ejemplo la de un servicio de formularios. Mientras esté vacía, los pedidos no llegan a nadie.
 - **Colección privada:** los códigos de la demo están a la vista en `marcas/pootjes-kunst/assets/js/dogs.js`. Proteger de verdad las fotos de cada cliente necesita un servidor que compruebe el código.
 - **Catálogo general:** hace falta permiso de los dueños para vender productos con el retrato de su mascota.
 - **Datos legales:** faltan condiciones, privacidad, KVK y número de IVA.

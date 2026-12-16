@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Online shop: three options and what they cost</title>
+  <link rel="icon" href="../img/heart.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --ink: #4b2b2d; --title: #6b4042; --soft: #765456; --line: #e2d3d2; --paper: #f8f1f0; --pink: #c9005f; --tint: #fde3ef;
+      --gelato: #2a78d6; --platform: #eda100; --fees: #4a3aa7; --dev: #1baf7a; --left: #c9005f;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 112.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--pink) #fff; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.55 Figtree, system-ui, sans-serif; accent-color: var(--pink); }
+    h1, h2, h3, h4, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+    fieldset { border: 0; min-width: 0; }
+    h1, h2 { font-family: "Titan One", Figtree, sans-serif; font-weight: 400; color: var(--title); line-height: 1.12; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 7vw, 3.4rem); max-width: 17ch; }
+    h2 { font-size: clamp(1.5rem, 4.6vw, 2.1rem); }
+    h3 { font-size: 1.15rem; line-height: 1.3; }
+    h4 { font-size: 1rem; }
+    p, li { max-width: 64ch; text-wrap: pretty; }
+    a { color: var(--pink); text-underline-offset: .2em; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--tint); }
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+    .num, td, dd, output { font-variant-numeric: tabular-nums; }
+    .wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+    .stack { display: grid; gap: 1rem; align-content: start; }
+    .small { font-size: .9rem; color: var(--soft); }
+    section { padding-block: clamp(2.2rem, 6vw, 4rem); scroll-margin-top: 4rem; }
+
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .top img { display: block; width: 5.4rem; height: auto; }
+    .top a:last-child { display: inline-flex; align-items: center; min-height: 2.7rem; font-weight: 600; }
+    .jump { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+    .jump ul { display: flex; list-style: none; gap: clamp(.2rem, 3vw, 2rem); justify-content: space-between; max-width: 34rem; }
+    .jump a { display: flex; align-items: center; min-height: 2.8rem; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .jump a:hover { text-decoration: underline; }
+    .intro { padding-bottom: 1.6rem; }
+    .intro p { font-size: 1.12rem; }
+
+    /* calculator */
+    .calc { background: var(--paper); }
+    .calc .wrap { display: grid; gap: 2rem; }
+    .panel { display: grid; gap: 1.4rem; align-content: start; }
+    .slide { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center; }
+    .slide label { font-weight: 600; }
+    .slide .small { grid-column: 1 / -1; }
+    .slide input[type=range] { grid-column: 1 / -1; width: 100%; height: 2.6rem; margin: 0; cursor: pointer; }
+    .box { display: inline-flex; align-items: center; min-height: 2.8rem; padding-inline: .7rem; border: 1px solid var(--soft); border-radius: .5rem; background: #fff; }
+    .box:focus-within { outline: 3px solid var(--pink); outline-offset: 2px; }
+    .box input { width: 4.4rem; min-height: 2.7rem; padding: 0 .1rem; border: 0; background: none; outline: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+    .box input::-webkit-inner-spin-button { display: none; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--soft); border-radius: .6rem; background: #fff; overflow: hidden; margin-top: .4rem; }
+    .seg label { display: grid; place-items: center; min-height: 2.9rem; padding: .3rem .6rem; font-weight: 600; text-align: center; line-height: 1.25; cursor: pointer; }
+    .seg input { position: absolute; opacity: 0; }
+    .seg label:has(:checked) { background: var(--ink); color: #fff; }
+    .seg label:has(:focus-visible) { outline: 3px solid var(--pink); outline-offset: -5px; }
+    legend { font-weight: 600; padding: 0; }
+    details { border-top: 1px solid var(--line); }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.2rem; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary svg { flex-shrink: 0; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+    details[open] > summary svg { transform: rotate(180deg); }
+    .fold { display: grid; gap: .8rem; padding-bottom: 1.3rem; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .field label small { display: block; font-size: .86rem; color: var(--soft); }
+    .check { display: flex; gap: .7rem; align-items: center; min-height: 2.8rem; cursor: pointer; }
+    .check input { flex-shrink: 0; width: 1.3rem; height: 1.3rem; }
+
+    /* results */
+    .results { display: grid; gap: 1.6rem; align-content: start; min-width: 0; }
+    .results > div { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 1.2rem clamp(.8rem, 3vw, 1.6rem) 1.4rem; display: grid; gap: 1rem; min-width: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-weight: 600; }
+    .cmp { table-layout: fixed; }
+    .cmp thead th, .cmp td { text-align: right; padding: .15rem 0 .7rem .3rem; white-space: nowrap; }
+    .cmp thead .logo { display: block; margin: 0 0 .3rem auto; width: 1.8rem; height: 1.8rem; }
+    .cmp thead th { padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+    .cmp tbody th { padding-top: .7rem; font-weight: 500; color: var(--soft); font-size: .92rem; border: 0; }
+    .cmp td { font-weight: 600; border-bottom: 1px solid var(--line); }
+    .cmp .key td { font-size: 1.2rem; font-weight: 700; border-bottom: 0; }
+    .cmp .key td.best { color: var(--pink); }
+    .best small { display: block; font-size: .8rem; font-weight: 600; }
+    .alert { display: flex; gap: .7rem; padding: .9rem 1rem; border: 2px solid #a4480a; border-radius: .7rem; background: #fff5e8; color: #6e2f04; font-weight: 600; }
+    .alert svg { flex-shrink: 0; margin-top: .15rem; }
+    .bars { display: grid; gap: .9rem; }
+    .bar b { display: block; margin-bottom: .25rem; }
+    .track { display: flex; gap: 2px; height: 2.7rem; }
+    .track button { min-width: 3px; padding: 0; border: 0; background: var(--c); transition: flex-basis .35s cubic-bezier(.2,.8,.2,1); }
+    .track button:last-child { border-radius: 0 4px 4px 0; }
+    .track button:hover, .track button[aria-pressed=true] { box-shadow: inset 0 -6px 0 var(--ink); }
+    .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; list-style: none; font-size: .92rem; }
+    .legend li { display: flex; align-items: center; gap: .45rem; }
+    .dot { width: .85rem; height: .85rem; flex-shrink: 0; border-radius: 3px; background: var(--c); }
+    .readout { min-height: 3.1em; }
+
+    /* proposals */
+    .offer { border-top: 2px solid var(--ink); padding-block: 1.8rem 2.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; scroll-margin-top: 3.2rem; }
+    .offer h3 { font: 400 clamp(1.35rem, 4vw, 1.75rem)/1.15 "Titan One", Figtree, sans-serif; color: var(--title); }
+    .cols { display: grid; gap: 1.8rem; }
+    .logo { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+    .uses { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; list-style: none; font-weight: 600; }
+    .uses li { display: flex; align-items: center; gap: .5rem; }
+    .uses .logo { width: 1.9rem; height: 1.9rem; }
+    .uses .logo.woocommerce { width: 3.6rem; height: 3.6rem; margin-block: -.9rem; }
+    .shot { margin: 0; max-width: 52rem; display: grid; gap: .6rem; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .7rem; }
+    .costs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+    .cost { display: grid; gap: .5rem; align-content: start; }
+    .cost h4 { font-size: 1.2rem; line-height: 1.25; }
+    .cost table { margin-top: .3rem; }
+    .cost th, .cost td { padding: .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cost thead th { padding-block: 0 .4rem; font-size: .86rem; color: var(--soft); border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+    .cost thead th + th, .cost td { text-align: right; padding-left: .7rem; white-space: nowrap; }
+    .cost thead th + th { white-space: normal; }
+    .end .num { white-space: nowrap; }
+    @media (max-width: 640px) { .cost tbody th > span { gap: .4rem; } .cost tbody .logo { width: 1.1rem; height: 1.3rem; } .cost td { font-size: .95rem; } .cost tfoot td { font-size: 1rem; } }
+    .cost tbody th { font-weight: 500; line-height: 1.35; }
+    .cost tbody th > span { display: flex; gap: .55rem; }
+    .cost small { display: block; color: var(--soft); font-size: .86rem; font-weight: 400; }
+    .cost td { font-weight: 600; }
+    .cost tfoot th, .cost tfoot td { font-weight: 700; font-size: 1.08rem; border-bottom: 0; }
+    .end { background: var(--tint); border-radius: .8rem; padding: 1rem 1.1rem; display: grid; gap: .2rem; }
+    .end { width: 100%; max-width: 38rem; }
+    .end .total { border-top: 2px solid var(--ink); padding-top: .4rem; margin-top: .3rem; font-size: 1.15rem; }
+    .end .sum { max-width: none; display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+    .end .minus { font-weight: 500; }
+    .ticks { list-style: none; display: grid; gap: .45rem; }
+    .ticks li { display: grid; grid-template-columns: 1.3rem 1fr; gap: .55rem; }
+    .ticks svg { margin-top: .22rem; }
+
+    .plain { background: var(--paper); }
+    .two { display: grid; gap: 2rem; }
+    .market td, .market th { padding: .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .market td { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 1rem; }
+    .market th { font-weight: 500; }
+    .dash { padding-left: 1.2rem; display: grid; gap: .35rem; }
+    .acts { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .btn { min-height: 3rem; padding: .5rem 1.3rem; border: 2px solid var(--pink); border-radius: 99px; background: var(--pink); color: #fff; font-weight: 600; }
+    .btn.line { background: none; color: var(--ink); border-color: var(--ink); }
+    .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn:active { transform: scale(.97); }
+
+    /* phone: result stays in view while the sliders move */
+    .live { position: fixed; inset: auto 0 0; z-index: 6; background: var(--ink); color: #fff; padding: .55rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); transform: translateY(110%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s; }
+    .live.on { transform: none; visibility: visible; }
+    .live p { font-size: .84rem; }
+    .live dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .live dt { font-size: .84rem; }
+    .live dd { font-weight: 700; }
+
+    @media (min-width: 900px) {
+      .calc .wrap { grid-template-columns: 21rem 1fr; gap: 3rem; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 1.8rem 3.5rem; }
+      .costs { grid-template-columns: .8fr 1.1fr 1.1fr; gap: 2.6rem; }
+      .two { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .live { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    @media print {
+      html { font-size: 80%; }
+      .jump, .live, .acts, .panel input[type=range], .top a:last-child { display: none !important; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .offer, .results > div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l-wordpress" viewBox="0 0 24 24" fill="#21759B"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></symbol><symbol id="l-woocommerce" viewBox="0 0 24 24" fill="#96588A"><path d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"/></symbol><symbol id="l-wix" viewBox="0 0 24 24" fill="#0C6EFC"><path d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol><symbol id="l-etsy" viewBox="0 0 24 24" fill="#F16521"><path d="M8.559 2.445c0-.325.033-.52.59-.52h7.465c1.3 0 2.02 1.11 2.54 3.193l.42 1.666h1.27c.23-4.728.43-6.784.43-6.784s-3.196.36-5.09.36H6.635L1.521.196v1.37l1.725.326c1.21.24 1.5.496 1.6 1.606 0 0 .11 3.27.11 8.64 0 5.385-.09 8.61-.09 8.61 0 .973-.39 1.333-1.59 1.573l-1.722.33V24l5.13-.165h8.55c1.935 0 6.39.165 6.39.165.105-1.17.75-6.48.855-7.064h-1.2l-1.284 2.91c-1.005 2.28-2.476 2.445-4.11 2.445h-4.906c-1.63 0-2.415-.64-2.415-2.05V12.8s3.62 0 4.79.096c.912.064 1.463.325 1.76 1.598l.39 1.695h1.41l-.09-4.278.192-4.305h-1.391l-.45 1.89c-.283 1.244-.48 1.47-1.754 1.6-1.666.17-4.815.14-4.815.14V2.45h-.05z"/></symbol><symbol id="l-hostinger" viewBox="0 0 24 24" fill="#673DE6"><path d="M16.415 0v7.16l5.785 3.384V2.949L16.415 0ZM1.8 0v11.237h18.815L14.89 8.09l-7.457-.003V3.024L1.8 0Zm14.615 20.894v-5.019l-7.514-.005c.007.033-5.82-3.197-5.82-3.197l19.119.091V24l-5.785-3.106ZM1.8 13.551v7.343l5.633 2.949v-6.988L1.8 13.551Z"/></symbol><symbol id="l-netlify" viewBox="0 0 24 24" fill="#00AD9F"><path d="M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z"/></symbol><symbol id="l-astro" viewBox="0 0 24 24" fill="#BC52EE"><path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z"/></symbol><symbol id="l-stripe" viewBox="0 0 24 24" fill="#635BFF"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></symbol></svg>
+  <header class="top"><div class="wrap">
+    <a href="../index.html" aria-label="Studio Lioba website"><img src="../img/logo.png" alt="Studio Lioba" width="1200" height="713"></a>
+    <a href="../index.html">See the website</a>
+  </div></header>
+  <nav class="jump" aria-label="On this page"><ul class="wrap">
+    <li><a href="#calculator">Compare</a></li><li><a href="#woo">WordPress</a></li><li><a href="#wix">Wix</a></li><li><a href="#etsy">Etsy</a></li><li><a href="#terms">Terms</a></li>
+  </ul></nav>
+
+  <main>
+    <section class="wrap stack intro">
+      <h1>Three ways to sell your art online</h1>
+      <p>In all three, Gelato prints and ships each order for you. They differ in where the shop lives, what it costs each month, and how much of every sale you keep.</p>
+      <p>Each option has three kinds of cost:</p>
+      <ul class="dash">
+        <li><b>To create it.</b> You pay this once.</li>
+        <li><b>Fixed costs.</b> The plans and services you pay for every month, also when you sell nothing.</li>
+        <li><b>Fees per sale.</b> You pay these only when someone buys.</li>
+      </ul>
+      <p>Change the numbers below to match your plans. Everything updates straight away.</p>
+    </section>
+
+    <section class="calc" id="calculator"><div class="wrap">
+      <form class="panel" id="form" aria-label="Your numbers" onsubmit="return false">
+        <h2>Your numbers</h2>
+        <div id="main-fields" class="stack"></div>
+        <fieldset><legend>Shipping</legend>
+          <div class="seg"><label><input type="radio" name="ship" value="in" checked>Included in price</label><label><input type="radio" name="ship" value="sep">Charged separately</label></div>
+        </fieldset>
+        <div id="ship-fields" class="fold" hidden></div>
+        <fieldset><legend>Version</legend>
+          <div class="seg"><label><input type="radio" name="plan" value="basic" checked>Essential</label><label><input type="radio" name="plan" value="plus">Upgraded</label></div>
+        </fieldset>
+        <div id="plus-fields" class="fold" hidden><p class="small">Optional paid extras. You don’t need them to start. Check the current price and fill it in.</p></div>
+        <fieldset><legend>Extras for Wix or Etsy</legend>
+          <label class="check"><input type="checkbox" id="site"><span>Separate website, <span data-fee="feeSite"></span></span></label>
+          <label class="check"><input type="checkbox" id="setup"><span>Technical setup: domain, email and accounts, <span data-fee="feeSetup"></span></span></label>
+          <p class="small">Both are included with WordPress.</p>
+        </fieldset>
+        <div id="groups"></div>
+        <div class="acts"><button type="button" class="btn line" id="reset">Reset all numbers</button></div>
+      </form>
+
+      <div class="results">
+        <div id="alert" hidden class="alert" role="status"></div>
+        <div>
+          <h2>Side by side</h2>
+          <table class="cmp"><thead id="cmp-head"></thead><tbody id="cmp"></tbody></table>
+          <p class="small" id="cash"></p>
+          <p class="small">Before income tax and VAT. “Left for you” is after all three kinds of cost and what Gelato charges to print and ship.</p>
+        </div>
+        <div>
+          <h2>Where the sales money goes</h2>
+          <p id="chart-intro"></p>
+          <div class="bars" id="bars"></div>
+          <ul class="legend" id="legend"></ul>
+          <p class="readout small" id="readout" aria-live="polite">Tap a colour to see the amount.</p>
+          <p class="small">My one-time build price is not in this chart.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="wrap">
+      <div class="stack" style="margin-bottom:2rem"><h2>The three proposals</h2><p>The amounts follow the numbers you chose above. The pictures are examples I made with products from the demo shop. The real design can look different.</p></div>
+      <div id="offers"></div>
+    </section>
+
+    <section class="plain"><div class="wrap stack">
+      <h2>Which one fits you?</h2>
+      <ul class="dash">
+        <li><b>You want to own everything and pay less over time:</b> WordPress + WooCommerce. It costs more to create and needs more technical upkeep, but the fixed costs are low.</li>
+        <li><b>You want an easy shop to manage:</b> Wix. You pay for that ease every month.</li>
+        <li><b>You want to test if people buy:</b> Etsy. There is no monthly shop fee, but Etsy takes more of each sale.</li>
+      </ul>
+      <p>My advice for all three: start with the Essential version and the free Gelato plan. Pay for extras only once sales show they’re worth it.</p>
+    </div></section>
+
+    <section id="terms"><div class="wrap two">
+      <div class="stack">
+        <h2>What my price covers</h2>
+        <ul class="ticks" id="inc"></ul>
+      </div>
+      <div class="stack">
+        <h2>What it doesn’t cover</h2>
+        <ul class="dash">
+          <li>Professional photography, long texts and translations</li>
+          <li>Logo and brand design</li>
+          <li>Advertising and advanced SEO</li>
+          <li>Uploading large numbers of products</li>
+          <li>Custom features</li>
+          <li>Ongoing maintenance after delivery</li>
+          <li>The costs of Hostinger, Wix, Etsy, Gelato and other providers</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h2>How my <span data-rate></span> works</h2>
+        <p>Besides the build price, I receive <b data-rate></b> of your sales for <b data-cmonths></b> months from launch. With the numbers above, that is <b class="num" id="comm-month"></b> a month.</p>
+        <ul class="dash">
+          <li>Only sales that have really been paid count.</li>
+          <li>VAT, cancelled orders, returns and refunds don’t count.</li>
+          <li>We put it in writing first, including how often we settle it, which sales report we use, and how we treat shipping and chargebacks.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h2>Compared with the market</h2>
+        <table class="market"><tbody>
+          <tr><th scope="row">Simple website</th><td>€500 – 2,500</td></tr>
+          <tr><th scope="row">Business website</th><td>€2,000 – 5,000</td></tr>
+          <tr><th scope="row">Basic WooCommerce shop</th><td>€600 – 5,495</td></tr>
+          <tr><th scope="row"><b>My WooCommerce shop</b></th><td id="mine"></td></tr>
+        </tbody></table>
+        <p class="small">Published Dutch prices for 2026. They are a guide only: prices depend on scope, experience, design, features and maintenance. Sources: <a href="https://codeloods.nl/blog/uurtarief-webdesigner-developer/">Codeloods</a>, <a href="https://seogeek.nl/webshop-laten-maken-kosten/">SEOgeek</a>, <a href="https://www.lanceerstudio.nl/nl/kennis/wat-kost-een-website">Lanceerstudio</a>, <a href="https://freelancer.nl/freelancers/website-development">Freelancer.nl</a>.</p>
+      </div>
+    </div></section>
+
+    <section class="plain"><div class="wrap stack">
+      <h2>Good to know</h2>
+      <ul class="dash">
+        <li>These are estimates, not a contract. Prices can change by country, tax, term and promotion, so we check each one before you sign up.</li>
+        <li>Not included: VAT on sales, income tax, advertising, returns and chargebacks.</li>
+        <li>The €5 for Gelato is an assumption, not an official price. The real cost depends on the product and the country.</li>
+        <li>Hostinger is paid up front for 24 months. The calculator spreads that cost over the months you use.</li>
+        <li>Payment fees for WordPress and Wix are based on Stripe’s rate for standard European cards. Wix may charge differently.</li>
+        <li>Etsy can add VAT on its fees, a shop opening fee, and a fee for sales that come from its Offsite Ads. Listing costs depend on how many listings you have and renew.</li>
+        <li>If you add a separate website, it uses the free Netlify plan, which has a monthly usage limit and no email.</li>
+      </ul>
+      <p class="small">Check current prices: <a href="https://www.hostinger.com/nl/productprijzen">Hostinger</a>, <a href="https://www.netlify.com/pricing/">Netlify</a>, <a href="https://www.wix.com/plans?locale=nl">Wix</a>, <a href="https://www.etsy.com/legal/fees/">Etsy fees</a>, <a href="https://help.etsy.com/hc/en-gb/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy">Etsy payments</a>, <a href="https://stripe.com/en-nl/payments/pricing">Stripe</a>, <a href="https://www.gelato.com/pricing">Gelato</a>. Reference date: December 2026.</p>
+      <div class="acts"><button type="button" class="btn" id="print">Print or save as PDF</button><button type="button" class="btn line" id="csv">Download the numbers (CSV)</button></div>
+    </div></section>
+  </main>
+
+  <div class="live" id="live" aria-hidden="true"><p id="live-t"></p><dl id="live-d"></dl></div>
+
+  <script>
+    /* ---------- every number on the page starts here: [default, label, hint, unit] ---------- */
+    const MAIN = {
+      orders: [30, 'Orders per month', '', '', 1, 200, 1],
+      price: [10, 'Average price per product', '', '€', 1, 100, 1],
+      gelato: [5, 'What Gelato charges you', 'Per order, printing and shipping. Assumption.', '€', 0, 60, .5],
+      months: [6, 'Period in months', '', '', 1, 36, 1],
+    };
+    const SHIP = {
+      shipIn: [0, 'Shipping the customer pays', 'Per order', '€'],
+      shipOut: [0, 'Shipping Gelato charges you', 'Per order. Then use the field above for printing only.', '€'],
+    };
+    const PLUS = {
+      wpPlus: [0, 'WordPress: paid plugins, backups', 'Per month', '€'],
+      wixPlus: [0, 'Wix: higher plan, e.g. Business', 'Per month, instead of Wix Core. 0 = not filled in.', '€'],
+      etsyPlus: [10, 'Etsy Plus', 'Per month, about $10', '€'],
+    };
+    const GROUPS = {
+      'My prices': {
+        feeWoo: [450, 'WooCommerce shop', 'All included', '€'],
+        feeWix: [250, 'Wix shop', '', '€'],
+        feeEtsy: [250, 'Etsy shop', '', '€'],
+        feeSite: [100, 'Separate website', 'Optional, for Wix or Etsy', '€'],
+        feeSetup: [100, 'Technical setup', 'Optional, for Wix or Etsy', '€'],
+        rate: [1, 'My percentage of sales', '', '%'],
+        rateMonths: [12, 'Months I receive it', '', ''],
+      },
+      'Platform prices': {
+        hostPay: [74.16, 'Hostinger, paid up front', '', '€'],
+        hostMonths: [24, 'Months that covers', '', ''],
+        hostRenew: [9.99, 'Hostinger after that', 'Per month', '€'],
+        wixCore: [29, 'Wix Core plan', 'Per month. Confirm at checkout.', '€'],
+      },
+      'Payment and Etsy fees': {
+        stripePct: [1.5, 'Card payments', 'WordPress and Wix', '%'],
+        stripeFix: [.25, 'Card payments, per order', '', '€'],
+        etsyPct: [6.5, 'Etsy commission', '', '%'],
+        etsyPayPct: [4, 'Etsy payment fee', '', '%'],
+        etsyFix: [.30, 'Etsy payment fee, per order', '', '€'],
+        etsyList: [.19, 'Etsy listing, per sale', 'About $0.20', '€'],
+      },
+      'Optional extras': {
+        email: [0, 'Business email', 'Per month. With Hostinger, counted from the second year.', '€'],
+        gelatoPlus: [0, 'Gelato+ subscription', 'Per month', '€'],
+        ads: [0, 'Advertising', 'Per month', '€'],
+      },
+    };
+    const ALL = Object.assign({}, MAIN, SHIP, PLUS, ...Object.values(GROUPS));
+    const v = {}, $ = s => document.querySelector(s);
+    const state = { ship: 'in', plan: 'basic', domain: false, site: false, setup: false };
+    const eur = n => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Math.abs(n % 1) > .004 ? 2 : 0, maximumFractionDigits: 2 }).format(Math.abs(n) < .005 ? 0 : n);
+    const eur0 = n => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(n) || 0);
+    const less = n => (n > .004 ? '−' : '') + eur(n);
+    const mo = n => n + (n === 1 ? ' month' : ' months');
+
+    const OPTIONS = [
+      { id: 'woo', short: 'WordPress', logo: 'wordpress', uses: [['wordpress', 'WordPress'], ['woocommerce', 'WooCommerce'], ['hostinger', 'Hostinger'], ['stripe', 'Stripe'], ['', 'Gelato']],
+        shot: 'A WooCommerce shop on your own domain', see: ['https://woocommerce.com/products/storefront/', 'See a WooCommerce design'], name: 'WordPress + WooCommerce', tag: 'Website and shop together in one place, on your own domain.',
+        does: ['Install and set up WordPress and WooCommerce', 'Simple design from a template', 'Payments, basic shipping and Gelato connected', 'Domain and secure connection (SSL)', 'Test orders'],
+        pro: ['No monthly shop fee', 'Full control of design, checkout, data and Google visibility', 'Room to grow'],
+        con: ['WordPress and its plugins need regular updates', 'Security and backups are your responsibility', 'Hosting is paid two years ahead'] },
+      { id: 'wix', short: 'Wix', logo: 'wix', uses: [['wix', 'Wix'], ['', 'Gelato']],
+        shot: 'Your own Wix shop', see: ['https://www.wix.com/website/templates/html/online-store', 'See real Wix shop designs'], name: 'Wix shop', tag: 'A shop of your own, managed by Wix.',
+        does: ['Wix shop with your branding', 'Payments and Gelato connected', 'Test orders'],
+        pro: ['Wix handles orders, checkout and updates', 'Easy to change the design yourself', 'Little technical work for you'],
+        con: ['A monthly fee, also when you sell nothing', 'You depend on Wix for your shop', 'Less control over the checkout'] },
+      { id: 'etsy', short: 'Etsy', logo: 'etsy', uses: [['etsy', 'Etsy'], ['', 'Gelato']],
+        shot: 'Your shop inside the Etsy marketplace', see: ['https://www.etsy.com/search?q=pet+portrait', 'See pet portraits on Etsy'], name: 'Etsy shop', tag: 'Your shop on the Etsy marketplace, where buyers are already looking.',
+        does: ['Etsy shop with your first products', 'Gelato connected', 'Test orders'],
+        pro: ['No monthly shop fee', 'Buyers are already searching on Etsy', 'A good way to test designs'],
+        con: ['The highest fees on every sale', 'Etsy sets the rules and shows competitors next to you', 'Less contact with your customers'] },
+    ];
+    const PARTS = [['gelato', 'Gelato'], ['platform', 'Fixed costs'], ['fees', 'Payment and Etsy fees'], ['dev', 'My percentage'], ['left', 'Left, before my build price']];
+
+    /* ---------- calculation ---------- */
+    function calc() {
+      const m = v.months, n = v.orders * m, sep = state.ship === 'sep', plus = state.plan === 'plus';
+      const sIn = sep ? v.shipIn : 0, sOut = sep ? v.shipOut : 0, basket = v.price + sIn;
+      const sales = n * basket, gelato = n * (v.gelato + sOut);
+      const dev = v.orders * v.price * v.rate / 100 * Math.min(m, v.rateMonths);
+      const stripe = basket * v.stripePct / 100 + v.stripeFix;
+      const etsy = basket * (v.etsyPct + v.etsyPayPct) / 100 + v.etsyFix + v.etsyList;
+      const covered = Math.min(m, v.hostMonths), host = (v.hostMonths ? v.hostPay / v.hostMonths * covered : 0) + v.hostRenew * (m - covered);
+      const card = [['Card payment', `${v.stripePct}% + ${eur(v.stripeFix)}`, stripe, 'stripe']];
+      const common = [['Gelato+ subscription', v.gelatoPlus * m], ['Advertising', v.ads * m], ['Second domain', state.domain ? 15 / 12 * m : 0]];
+      const website = [...(state.site ? [['Separate website', v.feeSite, 'Built with Astro', 'astro']] : []), ...(state.setup ? [['Technical setup', v.feeSetup, 'Domain, email and accounts']] : [])];
+      const GEL = ['Gelato', 0, 'Free plan', true], NET = ['Netlify hosting', 0, 'Free plan, for the website', state.site, 'netlify'];
+      const raw = {
+        woo: { build: [['WordPress website and WooCommerce shop', v.feeWoo, 'Setup included', 'wordpress']], prepay: v.hostPay,
+          lines: [['Hostinger hosting', host, `Paid ahead: ${eur(v.hostPay)} for ${mo(v.hostMonths)}, then ${eur(v.hostRenew)} a month`, true, 'hostinger'], ['WooCommerce', 0, 'Free plugin, no plan needed', true, 'wordpress'], GEL, ['Paid plugins and backups', plus ? v.wpPlus * m : 0], ['Business email', v.email * Math.max(0, m - 12)]],
+          perOrder: stripe, feeRows: card },
+        wix: { build: [['Wix shop', v.feeWix, '', 'wix'], ...website], prepay: 0,
+          lines: [[plus && v.wixPlus ? 'Wix, higher plan' : 'Wix Core plan', (plus && v.wixPlus || v.wixCore) * m, 'Needed to take payments', true, 'wix'], NET, GEL, ['Business email', v.email * m]],
+          perOrder: stripe, feeRows: card },
+        etsy: { build: [['Etsy shop', v.feeEtsy, '', 'etsy'], ...website], prepay: 0,
+          lines: [['Etsy shop', 0, 'Standard, no plan needed', true, 'etsy'], ['Etsy Plus', plus ? v.etsyPlus * m : 0, 'Optional', false, 'etsy'], NET, GEL, ['Business email', v.email * m]],
+          perOrder: etsy, feeRows: [['Etsy commission', `${v.etsyPct}%`, basket * v.etsyPct / 100, 'etsy'], ['Etsy payment fee', `${v.etsyPayPct}% + ${eur(v.etsyFix)}`, basket * v.etsyPayPct / 100 + v.etsyFix, 'etsy'], ['Etsy listing', 'Renewed after a sale', v.etsyList, 'etsy']] },
+      };
+      return OPTIONS.map(o => {
+        const r = raw[o.id], lines = [...r.lines, ...common].filter(l => l[1] || l[3]);
+        const platform = lines.reduce((s, l) => s + l[1], 0), fees = r.perOrder * n, build = r.build.reduce((s, b) => s + b[1], 0);
+        const run = gelato + platform + fees + dev, left = sales - run;
+        return { ...o, ...r, lines, platform, fees, buildSum: build, start: build + r.prepay, costs: build + platform + fees + dev, net: left - build, gelato, dev, sales, run, left, n, devTotal: build + dev,
+          fixed: platform / m, mine: v.price * v.rate / 100, keep: basket - v.gelato - sOut - r.perOrder - v.price * v.rate / 100 };
+      });
+    }
+
+    /* ---------- drawing ---------- */
+    const icon = (d, c = 'currentColor') => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const TICK = icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>', '#c9005f'), PLUSI = icon('<path d="M12 5v14M5 12h14"/>', '#18765a'), MINUS = icon('<path d="M5 12h14"/>', '#a4480a');
+    const DOWN = icon('<path d="M6 9l6 6 6-6"/>'), WARN = icon('<path d="M12 3.5L2.5 20h19L12 3.5zM12 10v4.5M12 17.2v.1"/>');
+    const list = (items, i) => `<ul class="ticks">${items.map(x => `<li>${i}<span>${x}</span></li>`).join('')}</ul>`;
+    const logo = n => n ? `<svg class="logo ${n}" aria-hidden="true"><use href="#l-${n}"/></svg>` : '';
+    /* rows: [name, hint, logo, ...amounts] */
+    const table = (head, rows, foot) => `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([n, hint, l, ...a]) => `<tr><th scope="row"><span>${logo(l)}<span>${n}${hint ? `<small>${hint}</small>` : ''}</span></span></th>${a.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr>${foot.map((x, i) => i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join('')}</tr></tfoot></table>`;
+    let chosen = null;
+
+    function draw() {
+      const R = calc(), m = v.months, top = Math.max(...R.map(r => r.net)), winners = R.filter(r => top - r.net < .005);
+      // comparison: label on its own row, so three columns fit on a phone
+      const tr = (label, f, cls = '') => `<tr><th scope="row" colspan="3">${label}</th></tr><tr class="${cls}">${R.map(f).join('')}</tr>`;
+      $('#cmp-head').innerHTML = `<tr>${R.map(r => `<th scope="col">${logo(r.logo)}${r.short}</th>`).join('')}</tr>`;
+      $('#cmp').innerHTML = tr('To create it, one time', r => `<td>${eur(r.buildSum)}</td>`)
+        + tr('Fixed costs per month', r => `<td>${eur(r.fixed)}</td>`)
+        + tr(`Fees per order of ${eur(R[0].sales / R[0].n || 0)}`, r => `<td>${eur(r.perOrder + r.mine)}</td>`)
+        + tr(`All three together in ${mo(m)}`, r => `<td>${eur0(r.costs)}</td>`)
+        + tr(`Left for you in ${mo(m)}`, r => { const b = winners.length === 1 && r === winners[0]; return `<td class="${b ? 'best' : ''}">${eur0(r.net)}${b ? '<small>Highest</small>' : ''}</td>`; }, 'key');
+      $('#cash').textContent = R[0].prepay ? `With WordPress, hosting is paid ahead, so day one costs ${eur(R[0].start)}: ${eur(R[0].buildSum)} to create it and ${eur(R[0].prepay)} to Hostinger.` : '';
+
+      // warnings
+      const loss = R.filter(r => r.keep < 0 || r.left < 0), thin = R.filter(r => r.keep >= 0 && r.left >= 0 && r.keep < 1), names = a => new Intl.ListFormat('en-GB').format(a.map(r => r.short));
+      const slow = R.filter(r => r.keep >= 0 && r.left >= 0 && r.net < 0);
+      $('#alert').hidden = !loss.length && !thin.length && !slow.length;
+      $('#alert').innerHTML = WARN + `<span>${loss.length ? `With these numbers you lose money with ${names(loss)}. ` : ''}${thin.length ? `With ${names(thin)} you keep less than €1 per order. ` : ''}${slow.length ? `In ${mo(m)}, ${names(slow)} ${slow.length > 1 ? 'don’t' : 'doesn’t'} earn back the price to create it yet. ` : ''}${loss.length || thin.length ? 'Try a higher price or a product that costs less to make.' : 'Try a longer period, more orders or a higher price.'}</span>`;
+
+      // chart: same scale for all three, because sales are the same
+      const scale = Math.max(R[0].sales, ...R.map(r => r.run)) || 1;
+      $('#chart-intro').innerHTML = `${v.orders * m} orders bring in <b class="num">${eur(R[0].sales)}</b> in ${mo(m)}.`;
+      $('#bars').innerHTML = R.map(r => `<div class="bar"><b>${r.short}</b><div class="track">${PARTS.filter(([k]) => r[k] > 0).map(([k, label]) =>
+        `<button type="button" data-r="${r.id}" data-k="${k}" aria-pressed="${chosen === r.id + k}" aria-label="${r.short}, ${label}: ${eur(r[k])}" style="--c:var(--${k});flex:0 1 ${r[k] / scale * 100}%"></button>`).join('')}</div></div>`).join('');
+      readout(R);
+
+      // proposals
+      $('#offers').innerHTML = R.map(r => `
+        <article class="offer" id="${r.id}">
+          <div class="stack"><h3>${r.name}</h3><p>${r.tag}</p>
+            <ul class="uses">${[...r.uses, ...(state.site && r.id !== 'woo' ? [['astro', 'Astro'], ['netlify', 'Netlify']] : [])].map(u => `<li>${logo(u[0])}${u[1]}</li>`).join('')}</ul></div>
+          <figure class="shot"><picture><source media="(max-width: 640px)" srcset="../options/img/${r.id}-phone.jpg" width="780" height="1400"><img src="../options/img/${r.id}.jpg" width="1500" height="975" alt="Example: ${r.shot}, with mugs, prints and stickers for sale"></picture>
+            <figcaption class="small">Example: ${r.shot}. <a href="${r.see[0]}">${r.see[1]}</a></figcaption></figure>
+          <div class="costs">
+            <div class="cost"><h4>To create it</h4><p class="small">My price. You pay it once.</p>
+              ${table(['Work', 'Price'], r.build.map(b => [b[0], b[2], b[3], eur(b[1])]), ['Total', eur(r.buildSum)])}
+              ${r.id !== 'woo' && r.build.length < 3 ? `<p class="small">Optional: ${[state.site ? '' : `separate website ${eur(v.feeSite)}`, state.setup ? '' : `technical setup ${eur(v.feeSetup)}`].filter(Boolean).join(', ')}.</p>` : ''}</div>
+            <div class="cost"><h4>Fixed costs</h4><p class="small">You pay these also when you sell nothing.</p>
+              ${table(['Service', 'Per month', mo(m)], r.lines.map(l => [l[0], l[2], l[4], l[1] ? eur(l[1] / m) : 'Free', eur(l[1])]), ['Total', eur(r.fixed), eur(r.platform)])}</div>
+            <div class="cost"><h4>Fees per sale</h4><p class="small">You pay these only when someone buys.</p>
+              ${table(['Fee', `Per ${eur(r.n ? r.sales / r.n : 0)} order`, `${r.n} orders`], [...r.feeRows.map(x => [x[0], x[1], x[3], eur(x[2]), eur(x[2] * r.n)]),
+                ['My percentage', `${v.rate}% of product sales${m > v.rateMonths ? `, first ${mo(v.rateMonths)} only` : ''}`, '', eur(r.mine), eur(r.dev)]], ['Total', eur(r.perOrder + r.mine), eur(r.fees + r.dev)])}</div>
+          </div>
+          <div class="end">
+            <p class="sum minus"><span>Sales in ${mo(m)}</span><span class="num">${eur(r.sales)}</span></p>
+            <p class="sum minus"><span>Gelato, printing and shipping</span><span class="num">${less(r.gelato)}</span></p>
+            <p class="sum minus"><span>To create it</span><span class="num">${less(r.buildSum)}</span></p>
+            <p class="sum minus"><span>Fixed costs</span><span class="num">${less(r.platform)}</span></p>
+            <p class="sum minus"><span>Fees per sale</span><span class="num">${less(r.fees + r.dev)}</span></p>
+            <p class="sum total"><span>Left for you</span><span class="num">${eur(r.net)}</span></p>
+            <p class="small">You pay to create it only once. Without that cost, ${eur(r.left)} is left.</p>
+          </div>
+          <div class="cols">
+            <div class="stack"><h4>What I do</h4>${list([...r.does, ...(r.id === 'woo' ? [] : [...(state.site ? ['Separate website, hosted free on Netlify'] : []), ...(state.setup ? ['Domain, basic email and accounts'] : [])])], TICK)}</div>
+            <div class="stack"><h4>Good and less good</h4>${list(r.pro, PLUSI)}${list(r.con, MINUS)}</div>
+          </div>
+        </article>`).join('');
+
+      document.querySelectorAll('[data-rate]').forEach(e => e.textContent = v.rate + '%');
+      document.querySelectorAll('[data-cmonths]').forEach(e => e.textContent = v.rateMonths);
+      $('#comm-month').textContent = eur(v.orders * v.price * v.rate / 100);
+      $('#mine').textContent = eur(v.feeWoo);
+      document.querySelectorAll('[data-fee]').forEach(e => e.textContent = eur(v[e.dataset.fee]));
+      $('#live-t').textContent = `Left for you in ${mo(m)}`;
+      $('#live-d').innerHTML = R.map(r => `<div><dt>${r.short}</dt><dd>${eur0(r.net)}</dd></div>`).join('');
+    }
+    function readout(R = calc()) {
+      const r = R.find(x => chosen && chosen.startsWith(x.id)), p = r && PARTS.find(x => chosen === r.id + x[0]);
+      $('#readout').innerHTML = p && r[p[0]] > 0 ? `<b>${r.short}, ${p[1]}: ${eur(r[p[0]])}</b><br>${Math.round(r[p[0]] / r.sales * 100)}% of your sales` : 'Tap a colour to see the amount.';
+      document.querySelectorAll('#bars button').forEach(b => b.setAttribute('aria-pressed', chosen === b.dataset.r + b.dataset.k));
+    }
+
+    /* ---------- fields ---------- */
+    const box = (k, [, , , unit]) => `<span class="box">${unit === '€' ? '€' : ''}<input id="${k}" type="number" inputmode="decimal" min="0" step="any" data-k="${k}">${unit === '%' ? '%' : ''}</span>`;
+    const field = ([k, f]) => `<div class="field"><label for="${k}">${f[1]}${f[2] ? `<small>${f[2]}</small>` : ''}</label>${box(k, f)}</div>`;
+    $('#main-fields').innerHTML = Object.entries(MAIN).map(([k, f]) => `<div class="slide"><label for="${k}">${f[1]}</label>${box(k, f)}${f[2] ? `<span class="small">${f[2]}</span>` : ''}
+      <input type="range" data-k="${k}" min="${f[4]}" max="${f[5]}" step="${f[6]}" aria-label="${f[1]}"></div>`).join('');
+    $('#ship-fields').innerHTML = Object.entries(SHIP).map(field).join('');
+    $('#plus-fields').insertAdjacentHTML('beforeend', Object.entries(PLUS).map(field).join(''));
+    $('#groups').innerHTML = Object.entries(GROUPS).map(([name, fs]) => `<details><summary>${name}${DOWN}</summary><div class="fold">${Object.entries(fs).map(field).join('')}${name === 'Optional extras' ? '<label class="check"><input type="checkbox" id="domain">A second domain, about €15 a year</label>' : ''}</div></details>`).join('');
+    $('#legend').innerHTML = PARTS.map(([k, l]) => `<li><span class="dot" style="--c:var(--${k})"></span>${l}</li>`).join('');
+    $('#inc').innerHTML = ['Up to 10 products to start with', 'One Gelato connection and one payment provider', 'A simple design with the branding you supply', 'Two rounds of changes', 'Domain and basic email setup (optional extra with Wix and Etsy)', 'Testing, and handing over all your accounts'].map(x => `<li>${TICK}<span>${x}</span></li>`).join('');
+
+    const whole = ['orders', 'months', 'hostMonths', 'rateMonths'];
+    function put(k, val, from) {
+      v[k] = whole.includes(k) ? Math.round(val) : val;
+      if (k === 'months') v[k] = Math.min(Math.max(v[k], 1), 120);
+      document.querySelectorAll(`[data-k="${k}"]`).forEach(i => { if (i !== from) i.value = v[k]; });
+    }
+    function reset() {
+      for (const k in ALL) put(k, ALL[k][0]);
+      $('#form [name=ship][value=in]').checked = $('#form [name=plan][value=basic]').checked = true; $('#domain').checked = $('#site').checked = $('#setup').checked = false;
+      chosen = null; sync();
+    }
+    function sync() {
+      state.ship = $('#form [name=ship]:checked').value; state.plan = $('#form [name=plan]:checked').value; for (const k of ['domain', 'site', 'setup']) state[k] = $('#' + k).checked;
+      $('#ship-fields').hidden = state.ship !== 'sep'; $('#plus-fields').hidden = state.plan !== 'plus';
+      draw();
+    }
+    $('#form').addEventListener('input', e => {
+      const k = e.target.dataset.k; if (!k) return sync();
+      const val = parseFloat(e.target.value); if (val >= 0) { put(k, val, e.target); draw(); }
+    });
+    // leaving a field empty or invalid brings back the number in use
+    $('#form').addEventListener('change', e => { const k = e.target.dataset.k; if (k) e.target.value = v[k]; });
+    $('#bars').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { chosen = b.dataset.r + b.dataset.k; readout(); } });
+    $('#bars').addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') { chosen = b.dataset.r + b.dataset.k; readout(); } });
+    $('#reset').onclick = reset;
+    $('#print').onclick = () => print();
+    $('#csv').onclick = () => {
+      const R = calc(), q = x => `"${String(x).replaceAll('"', '""')}"`, f = n => n.toFixed(2);
+      const rows = [['Result (EUR)', ...R.map(r => r.name)], ['Build price', ...R.map(r => f(r.buildSum))], ['Pay to start', ...R.map(r => f(r.start))], ['Sales', ...R.map(r => f(r.sales))],
+        ...PARTS.map(([k, l]) => [l, ...R.map(r => f(r[k]))]), ['Left for you', ...R.map(r => f(r.net))], [],
+        ['Assumption', 'Value'], ...Object.entries(ALL).map(([k, a]) => [a[1], v[k]]), ['Shipping', state.ship === 'in' ? 'Included in price' : 'Charged separately'], ['Version', state.plan === 'basic' ? 'Essential' : 'Upgraded'], ['Second domain', state.domain ? 'Yes' : 'No']];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+      a.download = 'online-shop-options.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    new IntersectionObserver(([e]) => $('#live').classList.toggle('on', e.isIntersecting), { rootMargin: '-35% 0px -35% 0px' }).observe($('#form'));
+    reset();
+  </script>
+</body>
+</html>
