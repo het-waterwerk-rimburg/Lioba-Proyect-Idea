@@ -1,4 +1,4 @@
-/* Joins the four sites into the main folder of the project, ready to publish. Run:  node marcas/build.mjs
+/* Joins the sites (Studio Lioba, its three branches and the shop) into the main folder of the project, ready to publish. Run:  node marcas/build.mjs
    1. copies shared/ into every site, so each folder also works on its own
    2. copies the sites: Studio Lioba becomes the home page, the branches become subfolders
    Edit only inside marcas/. The published copies in the main folder are replaced on every run. */
@@ -7,10 +7,10 @@ import { join, dirname, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url)), out = dirname(root);
-const branches = ['pootjes-kunst', 'babba-art', 'lioba-art'];
+const branches = ['pootjes-kunst', 'babba-art', 'lioba-collections', 'winkel'];
 
 cpSync(join(root, 'shared', 'family.js'), join(root, 'pootjes-kunst', 'assets', 'js', 'family.js'));
-for (const s of ['studio-lioba', 'babba-art', 'lioba-art']) cpSync(join(root, 'shared'), join(root, s), { recursive: true });
+for (const s of ['studio-lioba', 'babba-art', 'lioba-collections', 'winkel']) cpSync(join(root, 'shared'), join(root, s), { recursive: true });
 
 // remove only what this script publishes, never anything else in the main folder
 const published = [...readdirSync(join(root, 'studio-lioba')), ...branches];
@@ -26,7 +26,7 @@ const files = published.map(f => join(out, f)).filter(f => existsSync(f)).flatMa
 for (const f of files.filter(f => ['.html', '.js'].includes(extname(f)))) {
   const inBranch = branches.some(b => f.startsWith(join(out, b)));
   let t = readFileSync(f, 'utf8');
-  t = inBranch ? t.replaceAll('../studio-lioba/', '../') : t.replaceAll('../studio-lioba/', '').replace(/\.\.\/(pootjes-kunst|babba-art|lioba-art)\//g, '$1/');
+  t = inBranch ? t.replaceAll('../studio-lioba/', '../') : t.replaceAll('../studio-lioba/', '').replace(/\.\.\/(pootjes-kunst|babba-art|lioba-collections|winkel)\//g, '$1/');
   writeFileSync(f, t);
 }
 console.log('The website is ready:', files.length, 'files');

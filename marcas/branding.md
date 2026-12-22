@@ -2,7 +2,7 @@
 
 Reglas para la web general. El detalle de cada marca está en su propia carpeta.
 
-| | Studio Lioba | Pootjes & Kunst | Babba Art | Lioba Art |
+| | Studio Lioba | Pootjes & Kunst | Babba Art | Lioba Collections |
 |---|---|---|---|---|
 | **Qué es** | La casa de todo | Retratos y regalos de mascotas | Workshops y escuelas | Cuadros y encargos |
 | **Carácter** | Personal, abierta | Cálida, cercana | Alegre, atrevida | Serena, profunda |
@@ -22,5 +22,5 @@ Reglas para la web general. El detalle de cada marca está en su propia carpeta.
 ## Lo que no se mezcla
 
 - Cada página usa solo los colores de su marca. La excepción es la portada de Studio Lioba, donde las tres puertas enseñan su propio mundo.
-- Los carritos de mascotas y de Lioba Art son independientes, porque los envíos son muy distintos.
+- Todo lo que se compra (cuadros de Lioba Collections, cadeaus POD de Pootjes y prints con código) está en una sola tienda: `winkel/`. Las páginas de cada marca solo informan; el retrato de mascota se encarga por formulario, sin pago.
 - Los retratos en memoria no llevan nunca regalos, ofertas ni enlaces a workshops en sus correos.

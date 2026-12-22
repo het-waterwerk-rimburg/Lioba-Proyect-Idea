@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winkel · Studio Lioba</title>
+  <meta name="description" content="De winkel van Studio Lioba: originele schilderijen van Lioba Collections, cadeaus met de dierenschilderijen van Lioba, en prints van jouw eigen schilderij.">
+  <link rel="icon" href="../studio-lioba/img/heart.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-brand="winkel">
+  <header class="top">
+    <div class="wrap">
+      <a class="shop-mark" href="index.html"><img src="../studio-lioba/img/logo.png" alt="Studio Lioba" width="1200" height="713"><span data-en="Shop">Winkel</span></a>
+      <nav aria-label="Menu" data-en-label="Shop sections">
+        <a href="#schilderijen" data-en="Paintings">Schilderijen</a>
+        <a href="#cadeaus" data-en="Gifts">Cadeaus</a>
+        <a href="#code" data-en="I have a code">Ik heb een code</a>
+      </nav>
+      <div class="tools">
+        <div class="langs" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button></div>
+        <button type="button" class="cart-btn" data-cart><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg><span class="word" data-en="Cart">Winkelmand</span><span class="count tnum" data-count>0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <h1 data-en="The Studio Lioba shop">De winkel van Studio Lioba</h1>
+      <p class="lead" data-en="Everything by Lioba that you can buy, in one place. You don’t pay anything online: after your order, Lioba contacts you to confirm it and arrange payment.">Alles van Lioba wat je kunt kopen, op één plek. Je betaalt niets online: na je bestelling neemt Lioba contact met je op om alles te bevestigen en de betaling af te spreken.</p>
+      <ul class="jump" aria-label="Snel naar" data-en-label="Jump to">
+        <li><a href="#schilderijen"><img src="../lioba-collections/img/violet-veld.jpg" alt=""><span><b data-en="Original paintings">Originele schilderijen</b><span data-en="Lioba Collections">Lioba Collections</span></span></a></li>
+        <li><a href="#cadeaus"><img src="../pootjes-kunst/assets/img/products/mug_lola.jpg" alt=""><span><b data-en="Gifts with animal paintings">Cadeaus met dierenschilderijen</b><span>Pootjes &amp; Kunst</span></span></a></li>
+        <li><a href="#code"><img src="../pootjes-kunst/assets/img/painting_bruno.jpg" alt=""><span><b data-en="Prints of your own painting">Prints van jouw eigen schilderij</b><span data-en="With your personal code">Met je persoonlijke code</span></span></a></li>
+      </ul>
+    </section>
+
+    <section id="schilderijen" class="section wrap" aria-labelledby="h-works">
+      <div class="head">
+        <div class="stack"><span class="brand-tag">Lioba Collections</span><h2 id="h-works" data-en="Original paintings">Originele schilderijen</h2></div>
+        <p class="muted" data-en="There is only one of each. Prices include VAT. Pickup in Limburg, or delivery by arrangement.">Van elk werk is er maar één. Prijzen inclusief btw. Ophalen in Limburg, of bezorgen in overleg.</p>
+      </div>
+      <div class="grid works" id="works"></div>
+      <p><span data-en="Looking for a different size or colour?">Zoek je een andere maat of kleur?</span> <a href="../lioba-collections/opdracht.html" data-en="Have a painting made for you">Laat een schilderij op maat maken</a>.</p>
+    </section>
+
+    <section id="cadeaus" class="section band" aria-labelledby="h-gifts">
+      <div class="wrap stack-lg">
+        <div class="head">
+          <div class="stack"><span class="brand-tag">Pootjes &amp; Kunst</span><h2 id="h-gifts" data-en="Gifts with Lioba’s animal paintings">Cadeaus met de dierenschilderijen van Lioba</h2></div>
+          <p class="muted" data-en="Printed on demand, only when you order. Printing takes 2–5 working days.">Op aanvraag gedrukt, alleen als jij bestelt. Drukken duurt 2–5 werkdagen.</p>
+        </div>
+        <fieldset class="stack"><legend class="label" data-en="Choose a painting">Kies een schilderij</legend><div class="row" id="pets"></div></fieldset>
+        <div class="row" id="cats" role="group" aria-label="Toon" data-en-label="Show"></div>
+        <div class="grid" id="gifts" aria-live="polite"></div>
+        <p><span data-en="Your own pet on a mug?">Je eigen huisdier op een mok?</span> <a href="../pootjes-kunst/order.html" data-en="First order a portrait">Bestel eerst een portret</a>. <span data-en="When it’s finished, you get a code for this shop.">Als het af is, krijg je een code voor deze winkel.</span></p>
+      </div>
+    </section>
+
+    <section id="code" class="section wrap" aria-labelledby="h-code">
+      <div class="code-box">
+        <div class="stack">
+          <h2 id="h-code" data-en="Prints of your own painting">Prints van jouw eigen schilderij</h2>
+          <p data-en="Did Lioba paint your pet, or a painting for your home? Then you got an email with a personal code. With it you order prints and gifts of your own painting.">Heeft Lioba jouw huisdier geschilderd, of een schilderij voor je huis? Dan kreeg je een e-mail met een persoonlijke code. Daarmee bestel je prints en cadeaus van jouw eigen schilderij.</p>
+        </div>
+        <form id="code-form" novalidate>
+          <div class="field"><label for="code-input" data-en="Your personal code">Je persoonlijke code</label>
+            <div class="code-row"><input id="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NAAM-0000" data-en-placeholder="NAME-0000" aria-describedby="code-msg"><button class="btn" data-en="Open">Openen</button></div>
+            <p id="code-msg" class="error" role="alert"></p>
+            <p class="muted small" id="code-demo"></p>
+          </div>
+        </form>
+      </div>
+      <div id="mine" class="mine" hidden>
+        <div class="mine-head"><img id="mine-pic" alt=""><div class="stack"><span class="brand-tag" data-en="Your private collection">Jouw eigen collectie</span><h2 id="mine-title" tabindex="-1"></h2><p id="mine-text"></p></div></div>
+        <div class="grid" id="mine-gifts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="stack"><img src="../studio-lioba/img/logo.png" alt="Studio Lioba" width="1200" height="713" style="width:9rem">
+        <small data-en="The shop of Studio Lioba: paintings from Lioba Collections and gifts from Pootjes &amp; Kunst. Gifts are printed by Gelato.">De winkel van Studio Lioba: schilderijen van Lioba Collections en cadeaus van Pootjes &amp; Kunst. De cadeaus worden gedrukt door Gelato.</small>
+        <small id="demo-note" data-en="Demo: orders are not sent yet, and the works and prices are examples.">Demo: bestellingen worden nog niet verstuurd, en de werken en prijzen zijn voorbeelden.</small></div>
+      <ul><li><a href="../studio-lioba/index.html">Studio Lioba</a></li><li><a href="../pootjes-kunst/index.html">Pootjes &amp; Kunst</a></li><li><a href="../lioba-collections/index.html">Lioba Collections</a></li><li><a href="../babba-art/index.html">Babba Art</a></li><li><a href="../studio-lioba/index.html#contact" data-en="Ask Lioba a question">Stel Lioba een vraag</a></li></ul>
+    </div>
+  </footer>
+
+  <!-- product sheet: a painting or a gift -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <div class="dialog-head"><span class="muted small" data-en="Product">Product</span><button type="button" class="plain" data-close data-en="Close">Sluiten</button></div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <!-- cart, with the order form -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="dialog-head"><h2 id="cart-title" class="drawer-title"></h2><button type="button" class="plain" data-close data-en="Close">Sluiten</button></div>
+    <div id="step-list" class="drawer-step">
+      <p id="cart-note" class="note" role="status"></p>
+      <div id="cart-list" class="drawer-scroll"></div>
+      <div id="cart-foot" class="drawer-foot">
+        <dl class="sums tnum">
+          <div><dt data-en="Subtotal">Subtotaal</dt><dd id="cart-sub"></dd></div>
+          <div id="cart-ship-row"><dt data-en="Shipping gifts">Verzending cadeaus</dt><dd id="cart-ship"></dd></div>
+          <div class="total"><dt data-en="Total">Totaal</dt><dd id="cart-total"></dd></div>
+        </dl>
+        <p id="cart-until" class="muted small"></p>
+        <p id="cart-orig" class="muted small" data-en="We arrange delivery or pickup of original paintings with you personally.">Bezorgen of ophalen van originele schilderijen spreken we persoonlijk met je af.</p>
+        <button type="button" class="btn" id="to-form" data-en="Order">Bestellen</button>
+        <p class="muted small" data-en="You don’t pay anything now.">Je betaalt nu niets.</p>
+      </div>
+    </div>
+    <div id="step-form" class="drawer-step" hidden>
+      <form id="order" class="drawer-scroll" novalidate>
+        <p class="sum-line"><span data-en="Total">Totaal</span><b id="order-amount" class="tnum"></b></p>
+        <div class="field"><label for="o-name" data-en="Your name *">Je naam *</label><input id="o-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="o-email" data-en="Email *">E-mail *</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="o-phone" data-en="Phone">Telefoon</label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="o-street" data-en="Street and number *">Straat en huisnummer *</label><input id="o-street" name="street" required autocomplete="street-address"></div>
+        <div class="two">
+          <div class="field"><label for="o-zip" data-en="Postcode *">Postcode *</label><input id="o-zip" name="zip" required autocomplete="postal-code"></div>
+          <div class="field"><label for="o-city" data-en="City *">Plaats *</label><input id="o-city" name="city" required autocomplete="address-level2"></div>
+        </div>
+        <div class="field"><label for="o-country" data-en="Country">Land</label><select id="o-country" name="country" autocomplete="country"><option value="NL" data-en="Netherlands">Nederland</option><option value="BE" data-en="Belgium">België</option><option value="DE" data-en="Germany">Duitsland</option></select></div>
+        <div class="field"><label for="o-notes" data-en="Anything we should know?">Moeten we nog iets weten?</label><textarea id="o-notes" name="notes" rows="2"></textarea></div>
+        <p id="order-check" class="error" role="alert" hidden data-en="Fill in the fields marked with *.">Vul de velden met een * in.</p>
+        <p id="order-err" class="error" role="alert" hidden data-en="Your order couldn’t be sent. Check your internet connection and try again.">Je bestelling kon niet worden verstuurd. Controleer je internetverbinding en probeer het opnieuw.</p>
+        <button class="btn" id="order-send" data-en="Send order">Bestelling versturen</button>
+        <p class="muted small" data-en="You don’t pay anything now. Lioba contacts you to confirm your order and arrange payment.">Je betaalt nu niets. Lioba neemt contact met je op om je bestelling te bevestigen en de betaling af te spreken.</p>
+        <button type="button" class="plain" id="back-list" data-en="Back to your cart">Terug naar je winkelmand</button>
+      </form>
+    </div>
+    <div id="step-done" class="drawer-step" hidden>
+      <div class="drawer-scroll stack">
+        <p><span data-en="Your order number is">Je bestelnummer is</span> <b id="done-id"></b>.</p>
+        <ol class="next">
+          <li data-en="Lioba contacts you by email to confirm your order and arrange payment.">Lioba neemt per e-mail contact met je op om je bestelling te bevestigen en de betaling af te spreken.</li>
+          <li data-en="Gifts are printed in 2–5 working days and shipped to you.">Cadeaus worden in 2–5 werkdagen gedrukt en naar je verstuurd.</li>
+          <li data-en="Original paintings: we arrange pickup or delivery with you.">Originele schilderijen: ophalen of bezorgen spreken we met je af.</li>
+        </ol>
+        <button type="button" class="btn line" data-close data-en="Continue shopping">Verder winkelen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="family.js"></script>
+  <script src="site.js"></script>
+  <script src="../lioba-collections/works.js"></script>
+  <script src="winkel.js"></script>
+</body>
+</html>

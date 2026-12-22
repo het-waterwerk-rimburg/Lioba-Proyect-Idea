@@ -22,7 +22,7 @@
         <p class="max-w-xl text-lg text-choco" data-i18n="hero.sub"></p>
         <div class="flex flex-wrap gap-3">
           <a href="#paintings" class="btn-main" data-i18n="hero.cta1"></a>
-          <a href="shop.html" class="btn-line" data-i18n="hero.cta2"></a>
+          <a href="../winkel/index.html#cadeaus" class="btn-line" data-i18n="hero.cta2"></a>
         </div>
         <p class="text-choco" data-i18n="hero.facts"></p>
       </div>
@@ -71,10 +71,14 @@
           <h2 class="font-display text-4xl font-extrabold text-balance" data-i18n="gi.title"></h2>
           <p class="text-lg text-choco" data-i18n="gi.sub"></p>
         </div>
-        <div id="pets"></div>
       </div>
-      <div id="gift-grid" class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"></div>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="shop.html" class="btn-line" data-i18n="gi.all"></a><a href="collection.html" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" data-i18n="gi.own"></a></div>
+      <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" aria-hidden="true">
+        <span class="block aspect-square overflow-hidden rounded-2xl"><img src="assets/img/products/framed_lola.jpg" alt="" class="h-full w-full object-cover"></span>
+        <span class="block aspect-square overflow-hidden rounded-2xl"><img src="assets/img/products/mug_bruno.jpg" alt="" class="h-full w-full object-cover"></span>
+        <span class="block aspect-square overflow-hidden rounded-2xl"><img src="assets/img/products/poster_max.jpg" alt="" class="h-full w-full object-cover"></span>
+        <span class="block aspect-square overflow-hidden rounded-2xl"><img src="assets/img/products/sticker_bobbie.jpg" alt="" class="h-full w-full object-cover"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="../winkel/index.html#cadeaus" class="btn-line" data-i18n="gi.all"></a><a href="../winkel/index.html#code" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" data-i18n="gi.own"></a></div>
     </section>
 
     <!-- IN MEMORY -->
@@ -145,7 +149,6 @@
   <script src="assets/js/family.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/dogs.js"></script>
-  <script src="assets/js/shop.js"></script>
   <script>
     I18N.add({
       en: {
@@ -162,8 +165,8 @@
         'pa.mini': 'A small square canvas on its own wooden easel. Lovely on a shelf or desk, and easy to give.', 'pa.mini.time': 'Ready in 1–2 weeks', 'pa.mini.cta': 'Order a Mini',
         'pa.sig': 'About 40 × 50 cm, framed and signed. More detail and a richer background, made to be the centre of the room.', 'pa.sig.time': 'Ready in 3–4 weeks', 'pa.sig.cta': 'Order a Signature',
         'pa.note': 'Prices include VAT. Shipping is extra, pickup in Limburg is free.',
-        'gi.title': 'Gifts for animal lovers', 'gi.sub': 'Lioba’s paintings on a mug, a cushion or a print. Anyone can order them, even without a portrait of their own.', 'gi.own': 'Already have a portrait? Open your collection',
-        'gi.all': 'See all gifts',
+        'gi.title': 'Gifts for animal lovers', 'gi.sub': 'Lioba’s paintings on a mug, a cushion or a print. You find them in the Studio Lioba shop, for anyone, even without a portrait of your own.', 'gi.own': 'Already have a portrait? Use your code in the shop',
+        'gi.all': 'See the gifts in the shop',
         'me.title': 'For the friend you still miss', 'me.p1': 'A portrait keeps them close: the look in their eyes, the ear that never stood up straight. Take all the time you need.',
         'me.1': 'Only older or blurry photos? Lioba looks at them with you and you choose together.', 'me.2': 'We can leave out a lead or a collar, or paint the background in a colour that suits them.', 'me.3': 'We keep our messages calm and never send gift offers.',
         'me.cta': 'Order a portrait in memory',
@@ -171,7 +174,7 @@
         'how.1t': 'Choose size and colour', 'how.1d': 'Mini or Signature, plus the background colour you like.',
         'how.2t': 'Choose the photos together', 'how.2d': 'Lioba contacts you personally. You don’t have to upload anything.',
         'how.3t': 'We paint it by hand', 'how.3d': 'We send you an update along the way.',
-        'how.4t': 'Pick it up or have it delivered', 'how.4d': 'You also get a code for a private collection with your own painting.',
+        'how.4t': 'Pick it up or have it delivered', 'how.4d': 'You also get a code to order prints and gifts of your own painting in the shop.',
         'ex.title': 'Recently painted',
         'ab.title': 'One artist, one pet at a time',
         'ab.p1': 'Every portrait starts with your photos and ends with a painting that looks like your pet on their best day.',
@@ -194,8 +197,8 @@
         'pa.mini': 'Een klein vierkant doek op een eigen houten ezeltje. Mooi op een plank of bureau, en makkelijk om te geven.', 'pa.mini.time': 'Klaar in 1–2 weken', 'pa.mini.cta': 'Bestel een Mini',
         'pa.sig': 'Ongeveer 40 × 50 cm, ingelijst en gesigneerd. Meer detail en een rijkere achtergrond, gemaakt als blikvanger in de kamer.', 'pa.sig.time': 'Klaar in 3–4 weken', 'pa.sig.cta': 'Bestel een Signature',
         'pa.note': 'Prijzen zijn inclusief btw. Verzending komt erbij, ophalen in Limburg is gratis.',
-        'gi.title': 'Cadeaus voor dierenvrienden', 'gi.sub': 'Schilderijen van Lioba op een mok, een kussen of een print. Voor iedereen te bestellen, ook zonder eigen portret.', 'gi.own': 'Heb je al een portret? Open je collectie',
-        'gi.all': 'Bekijk alle cadeaus',
+        'gi.title': 'Cadeaus voor dierenvrienden', 'gi.sub': 'Schilderijen van Lioba op een mok, een kussen of een print. Je vindt ze in de winkel van Studio Lioba, voor iedereen, ook zonder eigen portret.', 'gi.own': 'Heb je al een portret? Gebruik je code in de winkel',
+        'gi.all': 'Bekijk de cadeaus in de winkel',
         'me.title': 'Voor de vriend die je nog steeds mist', 'me.p1': 'Een portret houdt ze dichtbij: de blik in hun ogen, dat ene oor dat nooit rechtop stond. Neem alle tijd die je nodig hebt.',
         'me.1': 'Alleen oude of onscherpe foto’s? Lioba bekijkt ze met je, dan kiezen jullie samen.', 'me.2': 'We kunnen een riem of halsband weglaten, of de achtergrond schilderen in een kleur die past.', 'me.3': 'We houden onze berichten rustig en sturen nooit aanbiedingen.',
         'me.cta': 'Bestel een portret ter herinnering',
@@ -203,7 +206,7 @@
         'how.1t': 'Kies formaat en kleur', 'how.1d': 'Mini of Signature, plus de achtergrondkleur die jij mooi vindt.',
         'how.2t': 'Samen foto’s kiezen', 'how.2d': 'Lioba neemt persoonlijk contact met je op. Je hoeft niets te uploaden.',
         'how.3t': 'Wij schilderen met de hand', 'how.3d': 'Onderweg sturen we je een update.',
-        'how.4t': 'Haal het op of laat het bezorgen', 'how.4d': 'Je krijgt ook een code voor een eigen collectie met jouw schilderij.',
+        'how.4t': 'Haal het op of laat het bezorgen', 'how.4d': 'Je krijgt ook een code om prints en cadeaus van jouw schilderij te bestellen in de winkel.',
         'ex.title': 'Onlangs geschilderd',
         'ab.title': 'Eén kunstenaar, dier voor dier',
         'ab.p1': 'Elk portret begint met jouw foto’s en eindigt met een schilderij waarop je huisdier er op z’n best uitziet.',
@@ -217,7 +220,7 @@
       en: [
         ['What photos work best?', 'Sharp photos in daylight, taken at your pet’s eye level. Phone photos are fine. Lioba contacts you after your order and you choose them together.'],
         ['How long does it take?', 'Mini portraits take 1–2 weeks and Signature portraits 3–4 weeks. We email you as soon as it’s finished.'],
-        ['Can I order gifts without a painting?', 'Yes. The catalogue has gifts with Lioba’s paintings for everyone. If you want your own pet on them, Lioba paints a portrait first. Then you get a code for your own collection.'],
+        ['Can I order gifts without a painting?', 'Yes. The Studio Lioba shop has gifts with Lioba’s paintings for everyone. If you want your own pet on them, Lioba paints a portrait first. Then you get a code to order them in the shop.'],
         ['Can I have two pets in one portrait?', 'Yes, in a Signature portrait. Mention it in the notes and we’ll send you a quote.'],
         ['Do you ship outside the Netherlands?', 'Yes, to Belgium and Germany. Pickup in Limburg is free.'],
         ['Can I return a portrait?', 'Portraits are made to order, so they can’t be returned. If something doesn’t look right, we’ll fix it.'],
@@ -225,29 +228,19 @@
       nl: [
         ['Welke foto’s werken het best?', 'Scherpe foto’s bij daglicht, genomen op ooghoogte van je huisdier. Telefoonfoto’s zijn prima. Na je bestelling neemt Lioba contact op en kiezen jullie ze samen.'],
         ['Hoe lang duurt het?', 'Een Mini duurt 1–2 weken, een Signature 3–4 weken. We mailen je zodra het klaar is.'],
-        ['Kan ik cadeaus bestellen zonder schilderij?', 'Ja. In de catalogus vind je cadeaus met schilderijen van Lioba, voor iedereen. Wil je je eigen huisdier erop? Dan schildert Lioba eerst een portret en krijg je een code voor je eigen collectie.'],
+        ['Kan ik cadeaus bestellen zonder schilderij?', 'Ja. In de winkel van Studio Lioba vind je cadeaus met schilderijen van Lioba, voor iedereen. Wil je je eigen huisdier erop? Dan schildert Lioba eerst een portret en krijg je een code om ze in de winkel te bestellen.'],
         ['Kunnen er twee dieren op één portret?', 'Ja, op een Signature-portret. Zet het in de opmerkingen, dan sturen we je een offerte.'],
         ['Verzenden jullie buiten Nederland?', 'Ja, naar België en Duitsland. Ophalen in Limburg is gratis.'],
         ['Kan ik een portret retourneren?', 'Portretten worden op maat gemaakt en kunnen daarom niet retour. Klopt er iets niet, dan passen we het aan.'],
       ],
     };
 
-    let dog = currentDog();
     const $ = id => document.getElementById(id);
-    const paintGifts = () => { $('gift-grid').innerHTML = ['framed', 'mug', 'cushion', 'canvas'].map(id => Shop.card(Shop.find(id), dog)).join(''); };
     boot(() => {
       document.addEventListener('langchange', () => {
         document.querySelectorAll('[data-price]').forEach(el => { el.textContent = money(PRICES.tiers[el.dataset.price]); });
-        $('pets').innerHTML = Shop.petPicker(dog);
         $('faq').innerHTML = FAQ[I18N.lang].map(([q, a]) => `<details class="group"><summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 text-lg font-semibold"><span>${q}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="2.5" stroke-linecap="round" class="shrink-0 transition-transform group-open:rotate-45" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p class="pb-5 text-choco">${a}</p></details>`).join('');
-        paintGifts();
-      });
-      $('pets').addEventListener('click', e => {
-        const b = e.target.closest('[data-pet]'); if (!b) return;
-        dog = b.dataset.pet; Store.set('pet', dog);
-        $('pets').querySelectorAll('[data-pet]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        Shop.fade(paintGifts);
       });
     });
   </script>

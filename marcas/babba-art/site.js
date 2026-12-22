@@ -1,4 +1,4 @@
-/* Shared by Studio Lioba, Babba Art and Lioba Art.
+/* Shared by Studio Lioba, Babba Art, Lioba Collections and the shop.
    - Language: Dutch is written in the HTML, English sits in data-en (and data-en-placeholder / data-en-label / data-en-alt)
    - Forms are simulated: nothing is sent anywhere */
 const Lang = {

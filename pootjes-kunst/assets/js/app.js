@@ -45,7 +45,7 @@ const I18N = {
 I18N.add({
   en: {
     'nav.paintings': 'Paintings', 'nav.gifts': 'Gifts', 'nav.memory': 'In memory', 'nav.how': 'How it works', 'nav.about': 'The artist',
-    'nav.collection': 'My collection', 'nav.cta': 'Order a painting', 'nav.menu': 'Main menu', 'nav.cart': 'Open cart',
+    'nav.collection': 'I have a code', 'nav.cta': 'Order a painting', 'nav.menu': 'Main menu', 'nav.cart': 'Open cart',
     'foot.tag': 'Hand-painted pet portraits from Limburg.',
     'foot.note': 'Prototype: orders are not sent yet.',
     'foot.links': 'Pages',
@@ -53,7 +53,7 @@ I18N.add({
   },
   nl: {
     'nav.paintings': 'Schilderijen', 'nav.gifts': 'Cadeaus', 'nav.memory': 'Ter herinnering', 'nav.how': 'Hoe het werkt', 'nav.about': 'De kunstenaar',
-    'nav.collection': 'Mijn collectie', 'nav.cta': 'Bestel een schilderij', 'nav.menu': 'Hoofdmenu', 'nav.cart': 'Open winkelmand',
+    'nav.collection': 'Ik heb een code', 'nav.cta': 'Bestel een schilderij', 'nav.menu': 'Hoofdmenu', 'nav.cart': 'Open winkelmand',
     'foot.tag': 'Handgeschilderde huisdierportretten uit Limburg.',
     'foot.note': 'Prototype: bestellingen worden nog niet verstuurd.',
     'foot.links': 'Pagina\'s',
@@ -92,13 +92,15 @@ async function sendOrder(fields) {
 }
 
 /* ---------- layout pieces ---------- */
+/* Gifts and prints of your own painting are sold in the Studio Lioba shop, not on these pages. */
+const SHOP = '../winkel/index.html';
 const hasBag = () => typeof Bag !== 'undefined';
 
 function renderHeader() {
   const el = document.getElementById('site-header'); if (!el) return;
   const minimal = !!el.dataset.minimal, page = document.body.dataset.page;
   const link = (key, href, extra = '') => `<a href="${href}" ${page === key ? 'aria-current="page"' : ''} class="inline-flex min-h-11 items-center whitespace-nowrap font-semibold underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-pink aria-[current]:decoration-[3px] ${extra}" data-i18n="nav.${key}"></a>`;
-  const main = link('paintings', 'index.html#paintings') + link('gifts', 'shop.html') + link('memory', 'index.html#memory');
+  const main = link('paintings', 'index.html#paintings') + link('gifts', SHOP + '#cadeaus') + link('memory', 'index.html#memory');
   el.innerHTML = `
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
       <a href="index.html" class="flex shrink-0 items-center gap-2" aria-label="Pootjes & Kunst home">
@@ -111,7 +113,7 @@ function renderHeader() {
           <button type="button" data-lang-btn="en" class="min-h-10 rounded-full px-3">EN</button>
           <button type="button" data-lang-btn="nl" class="min-h-10 rounded-full px-3">NL</button>
         </div>
-        ${minimal ? '' : `<a href="collection.html" ${page === 'collection' ? 'aria-current="page"' : ''} class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 font-semibold underline-offset-8 hover:underline aria-[current]:underline" data-i18n-label="nav.collection">
+        ${minimal ? '' : `<a href="${SHOP}#code" class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 font-semibold underline-offset-8 hover:underline aria-[current]:underline" data-i18n-label="nav.collection">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3m-4 4l3 3"/></svg><span class="hidden whitespace-nowrap xl:inline" data-i18n="nav.collection"></span></a>`}
         ${!minimal && hasBag() ? `<button type="button" data-bag-open class="inline-flex min-h-11 items-center gap-2 rounded-full bg-choco-dark pl-4 pr-2 font-semibold text-cream-light hover:bg-pink-ink">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg>
@@ -138,7 +140,7 @@ function renderFooter() {
         </div>
       </div>
       <nav class="grid gap-x-10 sm:grid-cols-2" data-i18n-label="foot.links">
-        ${[['paintings', 'index.html#paintings'], ['gifts', 'shop.html'], ['memory', 'index.html#memory'], ['collection', 'collection.html'], ['how', 'index.html#how'], ['about', 'index.html#about']]
+        ${[['paintings', 'index.html#paintings'], ['gifts', SHOP + '#cadeaus'], ['memory', 'index.html#memory'], ['collection', SHOP + '#code'], ['how', 'index.html#how'], ['about', 'index.html#about']]
           .map(([k, h]) => `<a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="${h}" data-i18n="nav.${k}"></a>`).join('')}
       </nav>
     </div>

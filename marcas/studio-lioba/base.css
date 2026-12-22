@@ -1,4 +1,4 @@
-/* Structure shared by Studio Lioba, Babba Art and Lioba Art.
+/* Structure shared by Studio Lioba, Babba Art, Lioba Collections and the shop.
    Each brand sets its own colours and fonts in site.css through these variables:
    --bg --ink --soft --line --accent --on-accent --tint --body --display --radius */
 *, *::before, *::after { box-sizing: border-box; }

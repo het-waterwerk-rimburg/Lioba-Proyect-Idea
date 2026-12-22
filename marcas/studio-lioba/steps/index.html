@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Getting Studio Lioba online, step by step</title>
+  <link rel="icon" href="../img/heart.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    :root { --ink: #4b2b2d; --title: #6b4042; --soft: #765456; --line: #e2d3d2; --paper: #f8f1f0; --pink: #c9005f; --tint: #fde3ef; --done: #1a7f55; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 112.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--pink) #fff; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.55 Figtree, system-ui, sans-serif; accent-color: var(--pink); }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+    h1, h2 { font-family: "Titan One", Figtree, sans-serif; font-weight: 400; color: var(--title); line-height: 1.12; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 7vw, 3.4rem); max-width: 16ch; }
+    h2 { font-size: clamp(1.5rem, 4.6vw, 2.1rem); }
+    h3 { font-size: 1.12rem; line-height: 1.3; }
+    p, li { max-width: 66ch; text-wrap: pretty; }
+    a { color: var(--pink); text-underline-offset: .2em; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--tint); }
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+    code { font: .92em/1.4 ui-monospace, Consolas, monospace; background: var(--paper); padding: .05rem .35rem; border-radius: .3rem; overflow-wrap: anywhere; }
+    .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+    .stack { display: grid; gap: 1rem; align-content: start; }
+    .small { font-size: .9rem; color: var(--soft); }
+    section { padding-block: clamp(2.2rem, 6vw, 4rem); scroll-margin-top: 3.6rem; }
+
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .top img { display: block; width: 5.4rem; height: auto; }
+    .top nav { display: flex; gap: 1.2rem; }
+    .top nav a { display: inline-flex; align-items: center; min-height: 2.7rem; font-weight: 600; }
+    .jump { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+    .jump ul { display: flex; list-style: none; gap: clamp(.4rem, 3vw, 2rem); }
+    .jump a { display: flex; align-items: center; min-height: 2.8rem; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .jump a:hover { text-decoration: underline; }
+    .intro p { font-size: 1.12rem; }
+    .note { padding: 1rem 1.2rem; border-left: 4px solid var(--pink); background: var(--tint); border-radius: 0 .6rem .6rem 0; }
+
+    /* overview: how the pieces fit */
+    .overview { background: var(--paper); }
+    .map { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; margin-top: .6rem; }
+    .map .domain { grid-column: 1 / -1; justify-self: center; text-align: center; }
+    .node { display: grid; gap: .35rem; align-content: start; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
+    .node b { font-size: 1.05rem; }
+    .node .addr { font: 600 .95rem/1.3 ui-monospace, Consolas, monospace; color: var(--pink); overflow-wrap: anywhere; }
+    .branch { display: grid; gap: .5rem; justify-items: stretch; align-content: start; }
+    .arrow { justify-self: center; display: grid; justify-items: center; color: var(--soft); font-size: .88rem; text-align: center; }
+    .arrow::before { content: ""; width: 2px; height: 1.2rem; background: var(--line); }
+    .uses { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .2rem; }
+    .uses span { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .92rem; }
+    .logo { width: 1.3rem; height: 1.3rem; flex-shrink: 0; }
+    .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .9rem 1.6rem; margin-top: 1rem; }
+    .terms div { padding-top: .8rem; border-top: 1px solid var(--line); }
+    .terms dt { font-weight: 700; } .terms dd { color: var(--soft); }
+
+    /* steps */
+    .progress { position: sticky; top: 2.8rem; z-index: 4; display: grid; gap: .4rem; padding: .7rem 0 .8rem; background: #fff; border-bottom: 1px solid var(--line); }
+    .progress-top { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+    .bar { height: .55rem; border-radius: 99px; background: var(--paper); overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; background: var(--done); border-radius: inherit; transition: width .35s cubic-bezier(.22, 1, .36, 1); }
+    .reset { border: 0; background: none; padding: 0; min-height: 2rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; color: var(--soft); }
+    .steps { list-style: none; display: grid; gap: .8rem; margin-top: 1.4rem; counter-reset: step; }
+    .step { border: 1px solid var(--line); border-radius: 1rem; background: #fff; transition: border-color .2s, background-color .2s; }
+    .step.is-done { border-color: #b9dcc9; background: #f6fbf8; }
+    .step summary { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .9rem; align-items: center; padding: .9rem 1rem; cursor: pointer; list-style: none; }
+    .step summary::-webkit-details-marker { display: none; }
+    .num { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .is-done .num { background: var(--done); }
+    .is-done .num::before { content: "✓"; } .is-done .num span { display: none; }
+    .step summary h3 { display: grid; gap: .1rem; }
+    .step summary h3 small { font-size: .88rem; font-weight: 500; color: var(--soft); }
+    .chev { width: 1.1rem; height: 1.1rem; transition: transform .2s; color: var(--soft); }
+    .step[open] .chev { transform: rotate(180deg); }
+    .body { display: grid; gap: 1rem; padding: 0 1rem 1.2rem calc(1rem + 2.6rem + .9rem); }
+    .body ol, .body ul { display: grid; gap: .45rem; padding-left: 1.2rem; }
+    .why { color: var(--soft); }
+    .warn { padding: .8rem 1rem; border-radius: .6rem; background: #fff6e0; border: 1px solid #f0d58a; }
+    .check { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.8rem; padding: .3rem 1rem .3rem .7rem; border: 2px solid var(--line); border-radius: 99px; font-weight: 600; cursor: pointer; justify-self: start; }
+    .check input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--done); cursor: pointer; }
+    .check:has(:checked) { border-color: var(--done); color: var(--done); }
+    .check:has(:focus-visible) { outline: 3px solid var(--pink); outline-offset: 3px; }
+    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; padding: 0 !important; list-style: none; }
+    .sections li { padding: .6rem .8rem; border-radius: .6rem; background: var(--paper); }
+    .sections b { display: block; }
+
+    .foot { border-top: 1px solid var(--line); padding-block: 2rem 3rem; }
+
+    @media (max-width: 640px) {
+      .map { grid-template-columns: 1fr; }
+      .body { padding-left: 1rem; }
+      .step summary { grid-template-columns: 2.3rem 1fr auto; gap: .7rem; padding: .8rem; }
+      .num { width: 2.3rem; height: 2.3rem; }
+      .jump ul { justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l-github" viewBox="0 0 24 24" fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="l-hostinger" viewBox="0 0 24 24" fill="#673DE6"><path d="M16.415 0v7.16l5.785 3.384V2.949L16.415 0ZM1.8 0v11.237h18.815L14.89 8.09l-7.457-.003V3.024L1.8 0Zm14.615 20.894v-5.019l-7.514-.005c.007.033-5.82-3.197-5.82-3.197l19.119.091V24l-5.785-3.106ZM1.8 13.551v7.343l5.633 2.949v-6.988L1.8 13.551Z"/></symbol><symbol id="l-netlify" viewBox="0 0 24 24" fill="#00AD9F"><path d="M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z"/></symbol><symbol id="l-wix" viewBox="0 0 24 24" fill="#0C6EFC"><path d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol></svg>
+  <header class="top"><div class="wrap">
+    <a href="../index.html" aria-label="Studio Lioba website"><img src="../img/logo.png" alt="Studio Lioba" width="1200" height="713"></a>
+    <nav aria-label="Other pages"><a href="../options/index.html">Shop options and costs</a><a href="../index.html">See the website</a></nav>
+  </div></header>
+  <nav class="jump" aria-label="On this page"><ul class="wrap">
+    <li><a href="#overview">Overview</a></li><li><a href="#words">The words</a></li><li><a href="#steps">The steps</a></li>
+  </ul></nav>
+
+  <main>
+    <section class="wrap stack intro">
+      <h1>Getting Studio Lioba online, step by step</h1>
+      <p>This page explains what we need to put the website and the shop online, and in which order. First a short overview of how everything fits together. Then the steps, which you can tick off as we go.</p>
+      <p class="note"><b>One email address for everything.</b> Every account below (GitHub, Netlify, Hostinger, Wix and Gelato) is created with the same email address. Then everything stays in one place, it’s easy to find later, and nothing depends on one person’s private email.</p>
+    </section>
+
+    <section class="overview" id="overview"><div class="wrap stack">
+      <h2>How it fits together</h2>
+      <p>The website and the shop are two separate things, under one name. Visitors don’t notice: they click “Winkel” and they’re in the shop.</p>
+      <div class="map" role="group" aria-label="Diagram: the domain leads to the website on Netlify and to the shop on Wix">
+        <div class="node domain"><b>The domain</b><span class="addr">yourdomain.nl</span><span class="small">The name of the website. Now at mijn.host, it moves to Hostinger.</span><span class="uses" style="justify-content:center"><span><svg class="logo" aria-hidden="true"><use href="#l-hostinger"/></svg>Hostinger</span></span></div>
+        <div class="branch">
+          <span class="arrow">the main address</span>
+          <div class="node"><b>The website</b><span class="addr">yourdomain.nl</span><span class="small">Studio Lioba, Pootjes &amp; Kunst, Babba Art and Lioba Collections: the pages that tell people what Lioba does. The code is kept on GitHub and published by Netlify, for free.</span>
+            <span class="uses"><span><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg>GitHub</span><span><svg class="logo" aria-hidden="true"><use href="#l-netlify"/></svg>Netlify</span></span></div>
+        </div>
+        <div class="branch">
+          <span class="arrow">a subdomain</span>
+          <div class="node"><b>The shop</b><span class="addr">winkel.yourdomain.nl</span><span class="small">Everything you can buy: original paintings, gifts and prints. Wix runs the shop and takes the payments. Gelato prints and ships the gifts.</span>
+            <span class="uses"><span><svg class="logo" aria-hidden="true"><use href="#l-wix"/></svg>Wix</span><span>Gelato</span></span></div>
+        </div>
+      </div>
+      <p class="small">“yourdomain.nl” stands for the real name of the website. The costs of each part are on the page <a href="../options/index.html">Shop options and costs</a>.</p>
+    </div></section>
+
+    <section class="wrap stack" id="words">
+      <h2>The words, in plain language</h2>
+      <dl class="terms">
+        <div><dt>Website</dt><dd>The pages people see in their browser. Ours are ready-made files: text, pictures and a little code.</dd></div>
+        <div><dt>Domain</dt><dd>The name of the website, like an address on an envelope. You rent it per year from a company like Hostinger.</dd></div>
+        <div><dt>Subdomain</dt><dd>A name in front of your domain, like <code>winkel.</code>yourdomain.nl. It’s free and can point somewhere else, here: to the shop on Wix.</dd></div>
+        <div><dt>DNS</dt><dd>The address book of the internet. A few lines (called records) that say: this name lives at that computer. We change them once at Hostinger.</dd></div>
+        <div><dt>Hosting</dt><dd>The computer that keeps the website online, day and night. For our website that’s Netlify, for free.</dd></div>
+        <div><dt>GitHub</dt><dd>A safe place for the website’s files. It keeps every version, so nothing gets lost and every change can be undone.</dd></div>
+        <div><dt>Netlify</dt><dd>Takes the files from GitHub and puts them online. When the files on GitHub change, the website updates by itself. Free for a site like this one.</dd></div>
+        <div><dt>Hostinger</dt><dd>The company where the domain will be registered. We only use it for the domain, not for the website itself.</dd></div>
+        <div><dt>Wix</dt><dd>The shop: product pages, cart, payments and orders. To sell, Wix needs a paid plan.</dd></div>
+        <div><dt>Gelato</dt><dd>Prints the gifts (prints, mugs, cards…) only when someone orders, and ships them. Connected to Wix, so orders go to Gelato by themselves.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap" id="steps">
+      <div class="stack"><h2>The steps</h2><p>Open a step to see what to do. Tick it when it’s done: your ticks are saved in this browser.</p></div>
+      <div class="progress" aria-live="polite"><div class="progress-top"><span id="progress-text"></span><button type="button" class="reset" id="reset">Start over</button></div><div class="bar"><span id="bar"></span></div></div>
+      <ol class="steps" id="steps-list">
+
+        <li><details class="step" data-step="email"><summary><span class="num"><span>1</span></span><h3>Choose the email address for everything<small>Before anything else · 10 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">All accounts are created with this address. Password resets, invoices and order emails arrive here.</p>
+            <ol>
+              <li>Pick one address that Lioba owns, for example a new Gmail address just for the studio.</li>
+              <li>Turn on two-step verification (a code on your phone when you log in).</li>
+              <li>Keep all passwords in one password manager, or in the browser’s password list.</li>
+            </ol>
+            <p class="warn"><b>Careful with an address on the domain itself</b> (like info@yourdomain.nl): while the domain moves, that email can stop working for a moment. Use an address that doesn’t depend on the domain, at least for the accounts.</p>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="github"><summary><span class="num"><span>2</span></span><h3>Create a GitHub account<small>Free · 10 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">GitHub keeps the website’s files safe, with every version.</p>
+            <ol>
+              <li>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> and sign up with the email from step 1.</li>
+              <li>Choose a username, for example <code>studiolioba</code>. The free plan is enough.</li>
+              <li>Turn on two-step verification (GitHub asks for it).</li>
+              <li>Invite Joel as a collaborator later, so he can update the website.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="code"><summary><span class="num"><span>3</span></span><h3>Put the website’s code on GitHub<small>Joel does this · 15 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">The website already exists as files. They go into a “repository”: a folder on GitHub.</p>
+            <ol>
+              <li>On GitHub, create a new repository, for example <code>studio-lioba-website</code>. Make it <b>private</b>: only invited people can see it.</li>
+              <li>Upload the website files (Joel sends them from his computer, or drags them into GitHub with “Add file → Upload files”).</li>
+              <li>Check that you see <code>index.html</code> at the top level of the repository.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="texts"><summary><span class="num"><span>4</span></span><h3>Write the texts and choose the sections<small>Lioba and Joel together · a few sessions</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">The demo has example texts and pictures. Now they become Lioba’s own words and photos, in Dutch and English.</p>
+            <ul class="sections">
+              <li><b>Studio Lioba</b><span class="small">Home page: who Lioba is, the three branches, contact.</span></li>
+              <li><b>Pootjes &amp; Kunst</b><span class="small">Pet portraits: sizes, prices, how it works, order form.</span></li>
+              <li><b>Babba Art</b><span class="small">Workshops and art lessons for schools.</span></li>
+              <li><b>Lioba Collections</b><span class="small">Paintings, commissions, about the work.</span></li>
+              <li><b>Winkel</b><span class="small">Products, prices, shipping and returns (this part lives on Wix).</span></li>
+            </ul>
+            <ol>
+              <li>Go through each page and mark what to keep, change or remove.</li>
+              <li>Collect real photos: paintings, the studio, Lioba at work.</li>
+              <li>Decide on prices, delivery times and the contact details.</li>
+              <li>Write the legal texts: privacy, terms of sale and returns (needed for the shop).</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="netlify"><summary><span class="num"><span>5</span></span><h3>Put the website online with Netlify<small>Free · 15 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">Netlify publishes the files from GitHub. From now on, every change on GitHub is online within a minute or two.</p>
+            <ol>
+              <li>Go to <a href="https://app.netlify.com/signup" target="_blank" rel="noopener">netlify.com</a> and choose “Sign up with GitHub”, using the GitHub account from step 2.</li>
+              <li>Choose “Add new site → Import an existing project → GitHub” and pick the repository from step 3.</li>
+              <li>Leave the build settings empty (the site is ready-made files) and click “Deploy”.</li>
+              <li>Netlify gives a free test address like <code>studiolioba.netlify.app</code>. Open it and check every page.</li>
+            </ol>
+            <p class="small">The free plan includes the secure padlock (https). The own domain comes in step 8.</p>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="hostinger"><summary><span class="num"><span>6</span></span><h3>Create a Hostinger account<small>10 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">The domain moves here from mijn.host. Hostinger is only used for the domain and its DNS.</p>
+            <ol>
+              <li>Go to <a href="https://www.hostinger.com" target="_blank" rel="noopener">hostinger.com</a> and create an account with the email from step 1.</li>
+              <li>Fill in the owner details (Lioba’s name and address): the domain is registered in her name.</li>
+              <li>No hosting plan is needed: only the domain.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="transfer"><summary><span class="num"><span>7</span></span><h3>Move the domain from mijn.host to Hostinger<small>A few days in total, mostly waiting</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="warn"><b>First check email.</b> If there are email addresses on the domain at mijn.host (like info@yourdomain.nl), decide where that email goes before moving, so no messages get lost.</p>
+            <ol>
+              <li>Log in at mijn.host and write down the current DNS records (or take a screenshot), just in case.</li>
+              <li>At mijn.host, request the transfer code for the domain (for .nl domains it’s called the <i>autorisatiecode</i> or <i>verhuistoken</i>) and unlock the domain if it’s locked.</li>
+              <li>At Hostinger, choose “Domains → Transfer”, enter the domain and the transfer code, and pay the transfer (usually it includes the next year).</li>
+              <li>Confirm the transfer if an email asks for it, then wait until Hostinger shows the domain as active.</li>
+              <li>Cancel the domain at mijn.host only <b>after</b> the transfer is done.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="connect"><summary><span class="num"><span>8</span></span><h3>Connect the domain to the website<small>30 minutes, then up to a day before everyone sees it</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">Now yourdomain.nl should open the website on Netlify.</p>
+            <ol>
+              <li>In Netlify, open the site and choose “Domain management → Add a domain”. Enter <code>yourdomain.nl</code>.</li>
+              <li>Netlify shows which DNS records to add. Copy them exactly.</li>
+              <li>At Hostinger, open the domain’s DNS settings and add those records (one for <code>yourdomain.nl</code>, one for <code>www</code>). Remove old records that point to mijn.host.</li>
+              <li>Wait until Netlify says the domain is verified. It then turns on https by itself.</li>
+              <li>Open the domain on your phone and computer to check.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="wix"><summary><span class="num"><span>9</span></span><h3>Create the Wix account and the shop<small>Paid plan needed to sell · an afternoon</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">Wix runs the shop: product pages, cart, payments and order emails.</p>
+            <ol>
+              <li>Go to <a href="https://www.wix.com" target="_blank" rel="noopener">wix.com</a> and create an account with the email from step 1.</li>
+              <li>Create a site with an online store, and use the colours and fonts of Studio Lioba.</li>
+              <li>Add the original paintings (Lioba Collections) as products. Gifts come from Gelato in step 12.</li>
+              <li>Set up payments (Wix Payments, or PayPal), shipping costs and the legal texts from step 4.</li>
+              <li>Choose a plan that allows selling. Without it, Wix doesn’t take payments or connect a domain.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="subdomain"><summary><span class="num"><span>10</span></span><h3>Create the subdomain for the shop<small>20 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">The shop gets its own address: <code>winkel.yourdomain.nl</code>. The website stays where it is.</p>
+            <ol>
+              <li>In Wix, go to the domain settings and choose to connect a domain you already own. Enter <code>winkel.yourdomain.nl</code>.</li>
+              <li>Wix shows one DNS record (a CNAME) for <code>winkel</code>. Add it at Hostinger, in the same DNS settings as step 8.</li>
+              <li>Wait until Wix says it’s connected, then open winkel.yourdomain.nl to check.</li>
+              <li>Joel changes the “Winkel” links on the website so they open the Wix shop.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="gelato"><summary><span class="num"><span>11</span></span><h3>Create the Gelato account<small>Free to start · 15 minutes</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">Gelato prints each gift only when someone orders it, close to the customer, and ships it.</p>
+            <ol>
+              <li>Go to <a href="https://www.gelato.com" target="_blank" rel="noopener">gelato.com</a> and sign up with the email from step 1.</li>
+              <li>Add the business details and a payment card: Gelato charges the printing and shipping of each order to this card.</li>
+              <li>Upload high-resolution photos of the paintings that will be on the gifts.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+        <li><details class="step" data-step="link"><summary><span class="num"><span>12</span></span><h3>Connect Gelato to Wix<small>An hour, plus a test order</small></h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div class="body">
+            <p class="why">After this, an order for a gift in the Wix shop goes to Gelato by itself.</p>
+            <ol>
+              <li>In Wix, open the App Market, search for “Gelato” and add the app.</li>
+              <li>Log in with the Gelato account from step 11 to connect both.</li>
+              <li>In Gelato, create the products (mug, prints, cards…) with Lioba’s paintings and publish them to the Wix shop.</li>
+              <li>Check the prices in Wix: the selling price minus Gelato’s cost is what Lioba keeps.</li>
+              <li>Place one test order to your own address and check that it arrives well.</li>
+            </ol>
+            <label class="check"><input type="checkbox"> Done</label>
+          </div></details></li>
+
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap stack">
+    <p class="small">Prepared by Joel for Studio Lioba. Menus and button names at these companies can change a little over time; the steps stay the same.</p>
+  </div></footer>
+
+  <script>
+    const KEY = 'studio-lioba-steps', $ = id => document.getElementById(id);
+    const steps = [...document.querySelectorAll('.step')];
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+    const draw = () => {
+      const n = steps.filter(s => done[s.dataset.step]).length;
+      steps.forEach(s => { const on = !!done[s.dataset.step]; s.classList.toggle('is-done', on); s.querySelector('.check input').checked = on; });
+      $('progress-text').textContent = n === steps.length ? `All ${n} steps done` : `${n} of ${steps.length} steps done`;
+      $('bar').style.width = (n / steps.length * 100) + '%';
+      $('reset').hidden = !n;
+    };
+    steps.forEach((s, i) => s.querySelector('.check input').addEventListener('change', e => {
+      done[s.dataset.step] = e.target.checked; save(); draw();
+      if (e.target.checked) { s.open = false; const next = steps[i + 1]; if (next && !done[next.dataset.step]) next.open = true; }
+    }));
+    $('reset').addEventListener('click', () => { done = {}; save(); draw(); });
+    const first = steps.find(s => !done[s.dataset.step]); if (first) first.open = true;
+    draw();
+  </script>
+</body>
+</html>

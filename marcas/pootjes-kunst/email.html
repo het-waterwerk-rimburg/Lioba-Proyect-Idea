@@ -48,7 +48,7 @@
             <div class="grid grid-cols-2 gap-3" id="e-products"></div>
           </div>
           <p class="text-center" id="e-own"><span data-i18n="e.own"></span><br><b class="text-xl" id="e-own-code"></b></p>
-          <a id="e-cta" href="ready.html" class="justify-self-center rounded-full bg-pink-ink px-8 py-4 font-semibold text-white hover:bg-choco-dark shadow-card"></a>
+          <a id="e-cta" href="../winkel/index.html#code" class="justify-self-center rounded-full bg-pink-ink px-8 py-4 font-semibold text-white hover:bg-choco-dark shadow-card"></a>
           <p class="text-center text-sm text-choco"><span data-i18n="e.offer"></span> <b class="rounded bg-pink-soft px-1.5 py-0.5 text-pink-ink" id="e-code"></b></p>
           <hr class="border-sand">
           <p class="text-sm text-choco" data-i18n="e.sign"></p>
@@ -110,7 +110,7 @@
         $('#e-p1').textContent = I18N.t('e.p1', v);
         $('#e-up-d').textContent = I18N.t('e.up.d', v);
         $('#e-cta').textContent = I18N.t('e.cta', v);
-        $('#e-cta').href = 'collection.html?code=' + codeFor(k);
+        $('#e-cta').href = '../winkel/index.html?code=' + codeFor(k) + '#code';
         $('#e-own-code').textContent = codeFor(k);
         // in memory: only the painting, no gifts or offers
         const quiet = !!Store.get('order', null)?.memory;
@@ -118,7 +118,7 @@
         $('#e-code').textContent = d.name.toUpperCase() + '7';
         const sign = $('[data-i18n="e.sign"]'); sign.style.whiteSpace = 'pre-line'; sign.textContent = I18N.t('e.sign', v);
         $('#e-products').innerHTML = ['mug', 'sticker', 'framed', 'poster'].map(p => `
-          <a href="collection.html?code=${codeFor(k)}" class="grid gap-1.5 rounded-xl bg-white p-2 hover:shadow-card">
+          <a href="../winkel/index.html?code=${codeFor(k)}#code" class="grid gap-1.5 rounded-xl bg-white p-2 hover:shadow-card">
             <img src="assets/img/products/${p}_${k}.jpg" alt="" class="rounded-lg aspect-square object-cover w-full">
             <span class="text-sm font-semibold text-center">${I18N.t('p.' + p)}</span></a>`).join('');
       };
